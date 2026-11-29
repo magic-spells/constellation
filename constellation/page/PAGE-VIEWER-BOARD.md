@@ -82,7 +82,7 @@ card page. Closing (✕, backdrop, Escape, or the browser Back button) flies it
 back into the same card. Read-only, like the board: nothing in it writes.
 
 Three things make the morph work and they have to agree. The dialog is a **child
-route** rendered in BoardPage's `<Slot/>` — not an `{#if}` toggle, because the
+route** rendered in BoardPage's `<Outlet/>` — not an `{#if}` toggle, because the
 board and the clicked card must stay mounted for the blob's whole round trip and
 a patch-time removal cannot be awaited. Both sides carry
 `data-puzzle-morph="board-card-HANDLE"`, minted from the same handle, which is

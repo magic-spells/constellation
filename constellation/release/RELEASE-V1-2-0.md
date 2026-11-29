@@ -1,9 +1,19 @@
 ---
-name: v1.2.0 — the viewer on puzzle 0.8, diagrams by Pele
+name: v1.2.0 — the viewer on puzzle 0.10, diagrams by Pele
 status: building
 version: 1.2.0
 connections:
   - RELEASE-V1-0-2
+notes:
+  - kind: state
+    text: >-
+      Viewer moved to Puzzle 0.10 (feat/puzzle-0.10). Codemod renames: setData → setState, data({
+      params, props }), router <Outlet/>, component <Children/>. setState now re-runs data() for
+      keys it read (D23), so most refresh() calls and the AtlasView setLens workaround are gone;
+      refresh() stays where the next keystroke needs the new model (Command _setQuery, palette
+      open). Production builds hash their names (app-<hash>.js, styles-<hash>.css); serve reads
+      index.html, so nothing else changed. Building the viewer needs Node 24+; the package runtime
+      stays Node >= 22. viewer/dist went from 732.6 to 724.9 KB gzip.
 ---
 
 Theme: the viewer catches up with puzzle 0.8 — a framed shell, a search that grows into the palette, a three-mode appearance picker, a layout that works on a phone, and every label in eleven languages ([[FEATURE-VIEWER-I18N]]). It also switches between connected repos' plans, and working memory gains per-repo settings.

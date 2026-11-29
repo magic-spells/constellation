@@ -33,7 +33,7 @@ editing stays on the card page, one link away in the dialog's footer.
 - `BoardCardDialog.pzl` — the routed overlay: type-tinted handle, name, status,
   rendered body, connections grouped by type, "Open full card →".
 - `BoardOverlayEmpty.pzl` — the index child, the "no dialog open" state.
-- `BoardPage.pzl` — a `<Slot/>`, plus per-card `href` and morph pairing id.
+- `BoardPage.pzl` — an `<Outlet/>`, plus per-card `href` and morph pairing id.
 - `KanbanCard.pzl` — optional `card.morph` → `data-puzzle-morph` on the root.
 - `routes.js` — `/board` gains `children: ['', 'card/:handle']`.
 - `app.js` — `enableMorph(app)`, tuned per leg.
@@ -43,7 +43,7 @@ editing stays on the card page, one link away in the dialog's footer.
 
 A `{#if}`-toggled dialog cannot morph. The board and the clicked card have to
 stay mounted for the blob's whole round trip, and a patch-time removal cannot be
-awaited — so the dialog is a child route rendered in BoardPage's `<Slot/>`, the
+awaited — so the dialog is a child route rendered in BoardPage's `<Outlet/>`, the
 shape puzzle's D55 shared-element morph requires. That is also what makes the
 Back button fly it home: same pipeline, no extra code.
 
