@@ -242,9 +242,7 @@ export default class ConstellationView extends PuzzleView {
 
     return {
       focused,
-      hovered: local.hovered ?? null,
       query,
-      activeResult: local.activeResult ?? -1,
       empty: !!plan && cards.length === 0,
       nodeCount: cards.length,
       canvasLabel: t('graph.canvasLabel', { count: cards.length }),
@@ -601,10 +599,7 @@ export default class ConstellationView extends PuzzleView {
       }
       after = ego;
     } else {
-      if (focused) {
-        this.setState({ focused: null });
-        this.refresh();
-      }
+      if (focused) this.setState({ focused: null });
       this.egoSet = null;
       after = new Set(built.nodes.map((graphNode) => graphNode.handle));
     }
@@ -644,7 +639,6 @@ export default class ConstellationView extends PuzzleView {
       if (pick) this.selectResult(pick.handle);
     } else if (event.key === 'Escape') {
       this.setState({ query: '', activeResult: -1 });
-      this.refresh();
       event.currentTarget.blur();
     }
   }
@@ -663,7 +657,6 @@ export default class ConstellationView extends PuzzleView {
       this.orderedTypes(this.nodes),
     );
     this.setState({ focused: handle });
-    this.refresh();
     this.egoSet = ego;
 
     this.beginTransition(before, ego, () => {
@@ -692,7 +685,6 @@ export default class ConstellationView extends PuzzleView {
     if (this.getData().focused === null) return;
     const before = this.currentVisible();
     this.setState({ focused: null });
-    this.refresh();
     this.egoSet = null;
     this.beginTransition(before, new Set(this.nodes.map((n) => n.handle)), () => {
       for (const graphNode of this.nodes) {

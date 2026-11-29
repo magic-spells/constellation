@@ -4,7 +4,7 @@
 import { PuzzleView } from '@magic-spells/puzzle';
 
 // The board's index child (`#/board`) — the "no dialog open" state. A parent
-// route with children always renders one of them into its <Slot/>, so the
+// route with children always renders one of them into its <Outlet/>, so the
 // empty case needs a view of its own. Renders nothing at all.
 export default class BoardOverlayEmpty extends PuzzleView {}
 </script>

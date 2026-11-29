@@ -102,7 +102,7 @@ import { MorphEngine } from '@magic-spells/morph-engine';
 // listbox ARIA pattern, typeahead, keyboard nav, group labels, dividers, a
 // hidden form input, and the opt-in trigger↔panel morph — but the code shape
 // is Puzzle-native: no custom elements, declarative @event listeners, local
-// state via setData/getData, and callback props out.
+// state via setState/getData, and callback props out.
 //
 //   <Select options={ opts } value={ pet } @change={ setPet } />
 //   <Select options={ opts } name="pet" morph={ true } @change={ setPet } />
@@ -347,7 +347,6 @@ export default class Select extends PuzzleView {
     } else {
       const { placement, maxHeight } = this._measurePlacement(mode);
       this.setState({ open: true, activeIndex: ai, placement, maxHeight, panelTop: null });
-      this.refresh();
     }
 
     document.addEventListener('pointerdown', this._onDocPointerDown);
@@ -356,7 +355,7 @@ export default class Select extends PuzzleView {
     if (typeof show === 'function') show();
 
     const morphOn = !!this.props.morph && !this._reducedMotion();
-    // The panel mounts on the setData above; wait one frame so it exists before
+    // The panel mounts on the setState above; wait one frame so it exists before
     // the morph measures it (or before we move focus into it).
     requestAnimationFrame(() => {
       if (!this.getData().open || !this.element) return;
@@ -399,7 +398,6 @@ export default class Select extends PuzzleView {
       this._morph.hide();
     } else {
       this.setState({ open: false, activeIndex: -1, panelTop: null });
-      this.refresh();
       if (restoreFocus) this.element?.querySelector('[data-select-trigger]')?.focus();
     }
   }
@@ -415,6 +413,7 @@ export default class Select extends PuzzleView {
       this._scrollActiveIntoView();
     });
     engine.on('hidden', () => {
+      // refresh(): the engine has just restored the panel, so unmount it before it paints.
       this.setState({ open: false, activeIndex: -1, panelTop: null });
       this.refresh();
       if (this._restoreFocus) {
@@ -521,7 +520,6 @@ export default class Select extends PuzzleView {
     if (i < 0) return;
     this._scrollActive = true;
     this.setState({ activeIndex: i });
-    this.refresh();
   }
 
   afterUpdate() {

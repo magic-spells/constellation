@@ -141,7 +141,6 @@ export default class DocsPrint extends PuzzleView {
 		clearInterval(this._poll);
 		this._poll = null;
 		this.setState('state', state);
-		this.refresh();
 	}
 
 	events = {

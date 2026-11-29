@@ -143,11 +143,8 @@ export default class CardList extends PuzzleView {
 
 	events = {
 		// SearchField is controlled: it reports the new text, we own it. data()
-		// derives `rows` from it, so the refresh is what actually narrows the list.
-		setFilter: (value) => {
-			this.setState('filter', value);
-			this.refresh();
-		},
+		// reads `filter`, so the write re-runs it and narrows the list.
+		setFilter: (value) => this.setState('filter', value),
 
 		create: () => {
 			const type = typeForFolder(this.props.folder);

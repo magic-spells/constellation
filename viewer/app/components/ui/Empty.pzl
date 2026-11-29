@@ -29,7 +29,7 @@ import { PuzzleView } from '@magic-spells/puzzle';
 // wrapper tints it `text-muted` (the SVG should stroke/fill `currentColor`)
 // and sizes a bare `<svg>` to size-10 as a sensible default. When no icon is
 // slotted the wrapper is `:empty` and disappears, taking its margin with it.
-// The default `<Slot/>` holds action buttons; leave it empty for a static
+// The `<Children/>` marker holds action buttons; leave it empty for a static
 // empty-state. `class` is appended to the root last, so callers can widen the
 // column, change padding, or add a border.
 //

@@ -168,7 +168,6 @@ export default class CommandPalette extends PuzzleView {
 		onQuery: (query) => {
 			if (this.getData().query === query) return;
 			this.setState('query', query);
-			this.refresh();
 		},
 
 		// Activation always dismisses first — the palette is a launcher, not a

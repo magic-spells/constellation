@@ -133,10 +133,7 @@ export default class DocsToc extends PuzzleView {
 	}
 
 	mounted() {
-		this._unsubscribe = onActiveDocAnchor((id) => {
-			this.setState('active', id);
-			this.refresh();
-		});
+		this._unsubscribe = onActiveDocAnchor((id) => this.setState('active', id));
 	}
 
 	destroyed() {

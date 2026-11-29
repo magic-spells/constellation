@@ -19,7 +19,7 @@
 <script>
 import { PuzzleView } from '@magic-spells/puzzle';
 
-// Tooltip — a hover/focus text hint that WRAPS its target (the default <Slot/>,
+// Tooltip — a hover/focus text hint that WRAPS its target (its <Children/>,
 // usually a caller-provided button). It is text-only BY DESIGN: the `text` prop
 // is required, and there is no content slot for the hint — a tooltip that can hold
 // arbitrary interactive markup is a popover, use Popover for that.
@@ -139,7 +139,6 @@ export default class Tooltip extends PuzzleView {
     if (this.getData().visible) return;
     const side = this._side();
     this.setState({ visible: true, placement: side });
-    this.refresh();
 
     // Cheap top<->bottom flip: after the chip renders, if it overflows the
     // viewport on the requested edge and the opposite edge has room, flip. Left
@@ -148,10 +147,7 @@ export default class Tooltip extends PuzzleView {
     requestAnimationFrame(() => {
       if (!this.getData().visible || !this.element) return;
       const next = this._measureFlip(side);
-      if (next !== this.getData().placement) {
-        this.setState({ placement: next });
-        this.refresh();
-      }
+      if (next !== this.getData().placement) this.setState({ placement: next });
     });
   }
 
@@ -162,7 +158,6 @@ export default class Tooltip extends PuzzleView {
     }
     if (!this.getData().visible) return;
     this.setState({ visible: false, placement: null });
-    this.refresh();
   }
 
   _measureFlip(side) {

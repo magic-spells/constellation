@@ -58,7 +58,7 @@ import { statusLabel } from '../lib/status.js';
 import { hrefForHandle } from '../lib/types.js';
 
 // BoardCardDialog — the board's quick-preview overlay, mounted as the leaf child
-// of the `/board` route (`#/board/card/API-TICKETS`) inside BoardPage's <Slot/>.
+// of the `/board` route (`#/board/card/API-TICKETS`) inside BoardPage's <Outlet/>.
 //
 // READ-ONLY on purpose. The board is a view of where everything stands, and this
 // is the same promise at card depth: handle, name, status, the rendered body, the

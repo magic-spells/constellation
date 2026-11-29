@@ -56,8 +56,8 @@ import { t } from '../../lib/i18n.js';
 //     description="This permanently removes the project and all its files."
 //     confirmLabel="Delete"
 //     destructive
-//     @confirm={ () => { remove(); this.setData({ open: false }); } }
-//     @cancel={ () => this.setData({ open: false }) } />
+//     @confirm={ confirmRemove }
+//     @cancel={ closeConfirm } />
 //
 // The `destructive` boolean swaps the confirm button from Button's primary recipe
 // to its destructive recipe. The two footer buttons reuse Button.pzl's exact

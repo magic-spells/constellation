@@ -117,7 +117,6 @@ export default class LanguageSwitcher extends PuzzleView {
 
   _open() {
     this.setState({ open: true, failed: false });
-    this.refresh();
     requestAnimationFrame(() => {
       const items = this._items();
       (items.find((el) => el.getAttribute('aria-selected') === 'true') ?? items[0])?.focus();
@@ -127,7 +126,6 @@ export default class LanguageSwitcher extends PuzzleView {
   _close(refocus) {
     if (!this.getData()?.open) return;
     this.setState({ open: false });
-    this.refresh();
     if (refocus) this.refs.trigger?.focus();
   }
 
@@ -193,7 +191,6 @@ export default class LanguageSwitcher extends PuzzleView {
       setLanguage(tag).catch(() => {
         refocusAfterSwitch = false;
         this.setState({ open: true, failed: true });
-        this.refresh();
       });
     },
   };

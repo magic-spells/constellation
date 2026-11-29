@@ -173,7 +173,6 @@ export default class WorkspaceSwitcher extends PuzzleView {
     const rect = this.refs.trigger?.getBoundingClientRect();
     const pos = rect ? { left: Math.round(rect.left), top: Math.round(rect.bottom + 4) } : null;
     this.setState({ open: true, pos });
-    this.refresh();
     requestAnimationFrame(() => {
       const items = this._items();
       (items.find((el) => el.getAttribute('aria-selected') === 'true') ?? items[0])?.focus();
@@ -183,7 +182,6 @@ export default class WorkspaceSwitcher extends PuzzleView {
   _close(refocus) {
     if (!this.getData()?.open) return;
     this.setState({ open: false });
-    this.refresh();
     if (refocus) this.refs.trigger?.focus();
   }
 

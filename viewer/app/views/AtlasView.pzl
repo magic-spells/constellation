@@ -134,7 +134,7 @@ import {
 // lives in atlas-iso.js + atlas-palette.js. This file is the wiring: store →
 // scene → renderer, plus camera, input and overlays.
 //
-// Same discipline as the graph view: reactive `setData` drives the HTML overlays
+// Same discipline as the graph view: reactive state drives the HTML overlays
 // ONLY. Anything painted per frame is a plain instance field, off the reactive
 // path, because a canvas repaint must not cost a component re-render.
 //
@@ -158,9 +158,9 @@ export default class AtlasView extends PuzzleView {
   created() {
     // `lensChoice` is the reader's explicit pick, null until they make one, so
     // atlas.json's default wins first. It is deliberately NOT the `lens` key
-    // data() returns: data()'s output is merged back into the data store, so
+    // data() returns: data()'s output is merged over state, so
     // reading `lens` here would read the previously RESOLVED value and the
-    // config default could never apply. Same trap as `trace` (see stepTrace).
+    // config default could never apply. Same trap as `trace` (see flowSteps).
     this.setState({
       hovered: null,
       lensChoice: null,
@@ -351,8 +351,9 @@ export default class AtlasView extends PuzzleView {
     onWheel: (event) => this.onWheel(event),
     onCanvasKey: (event) => this.onCanvasKey(event),
     // Bare reference: the Select piece hands (value, event) to whatever it is
-    // given, and a call form in the template would pass undefined.
-    setLens: (value) => this.setLens(value),
+    // given, and a call form in the template would pass undefined. data()
+    // reads `lensChoice`, so the write re-derives the lens and syncScene runs.
+    setLens: (value) => this.setState({ lensChoice: value }),
     zoomIn: () => this.zoomBy(1.25),
     zoomOut: () => this.zoomBy(0.8),
     fitAll: () => this.fitAll(),
@@ -370,10 +371,8 @@ export default class AtlasView extends PuzzleView {
   /**
    * A flow's steps, memoised per card body.
    *
-   * The source of truth for the trace is `traceFlow` / `traceIndex` in setData
-   * state — never the `trace` model, which is computed inside `data()` and is
-   * not readable back through `getData()`. Reading it there is what made the
-   * step buttons silently no-op.
+   * The source of truth for the trace is `traceFlow` / `traceIndex` in state,
+   * never the `trace` model data() derives from them.
    */
   flowSteps(card) {
     if (!card) return [];
@@ -538,9 +537,8 @@ export default class AtlasView extends PuzzleView {
   async setEngine(engine) {
     if (engine === this.getData().engine) return;
 
-    // Flip the state SYNCHRONOUSLY, inside the click's own tick — a setData that
-    // lands after an await is outside the event and does not re-render, which
-    // made the first version load three and then keep drawing the paper map.
+    // `engine` is written with the choice because the code below reads it
+    // before data() re-runs.
     this.setState({ engineChoice: engine, engine });
     this.three?.dispose?.();
     this.three = null;
@@ -563,28 +561,6 @@ export default class AtlasView extends PuzzleView {
     this.fitted = false;
     this.fitAll(true);
     this.requestDraw();
-  }
-
-  /**
-   * Switching a lens must take effect NOW.
-   *
-   * setData does not re-run data(), so writing only `lensChoice` left every
-   * derived value — `lens`, the hint, and the scene key syncScene compares —
-   * holding the old lens until something else forced a re-render. In practice
-   * that was the 20s /api/sync poll, so a lens change appeared to take up to
-   * 20 seconds and looked like a computation cost. It was a latch.
-   *
-   * So the derived values are written alongside the choice. Same for setEngine.
-   */
-  setLens(value) {
-    const lens = normalizeLens(value);
-    if (lens === this.getData().lens) return;
-    this.setState({
-      lensChoice: lens,
-      lens,
-      lensHint: lensHint(lens),
-    });
-    this.syncScene();
   }
 
   // ── Canvas plumbing ──────────────────────────────────────────────────────
