@@ -99,7 +99,7 @@ export default class BoardCardDialog extends PuzzleView {
 		};
 	}
 
-	data(params) {
+	data({ params }) {
 		const handle = String(params.handle ?? '').toUpperCase();
 		const card = this.ctx.store.findOne('card', handle);
 

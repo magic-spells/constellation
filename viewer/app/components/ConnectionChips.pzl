@@ -43,7 +43,7 @@ import { hrefForHandle, typeLabel } from '../lib/types.js';
 // Callbacks
 //   @remove(handle)  fired when an × is clicked; the parent owns the PATCH.
 export default class ConnectionChips extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const removable = new Set(Array.isArray(props.removable) ? props.removable : []);
 		const grouped = new Map();
 		for (const handle of Array.isArray(props.handles) ? props.handles : []) {

@@ -16,7 +16,7 @@
         {/if}
       </header>
     {/if}
-    <Slot/>
+    <Children/>
     <div class="mt-6 flex justify-end gap-2 empty:mt-0 empty:hidden">
       <Slot name="footer"/>
     </div>
@@ -99,7 +99,7 @@ export default class Dialog extends PuzzleView {
   #expectedCloses = 0;
   #nativeClosed = false;
 
-  data(params, props) {
+  data({ params, props }) {
     // Stable id generated once per instance so label/description wiring
     // survives re-renders.
     const id = this._id ??= `pp-dialog-${++uid}`;

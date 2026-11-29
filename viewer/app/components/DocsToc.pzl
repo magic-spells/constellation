@@ -80,7 +80,7 @@ const ROW =
 	'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring';
 
 export default class DocsToc extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const solo = String(props.solo || '');
 		const compact = props.variant === 'compact';
 		const docs = this.ctx.store.findOne('plan', 'plan')?.docs;
@@ -134,7 +134,7 @@ export default class DocsToc extends PuzzleView {
 
 	mounted() {
 		this._unsubscribe = onActiveDocAnchor((id) => {
-			this.setData('active', id);
+			this.setState('active', id);
 			this.refresh();
 		});
 	}

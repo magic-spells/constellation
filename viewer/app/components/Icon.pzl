@@ -38,7 +38,7 @@ import { iconPaths } from '../lib/icons.js';
 // label, so announcing it would only double up for a screen reader.
 
 export default class Icon extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const size = props.size || '1em';
 		return {
 			paths: iconPaths(props.name),

@@ -5,7 +5,7 @@
            on `/docs` the export button, in the print window nothing. -->
       <div class="docs-cover-top">
         <p class="docs-eyebrow">{ t('docs.eyebrow') }</p>
-        <Slot/>
+        <Children/>
       </div>
       <h1 class="docs-title">{ title }</h1>
       <p class="docs-imprint">{ imprint }</p>
@@ -81,7 +81,7 @@ import { docModel } from '../lib/docs.js';
 // (DocsPage's export button). Empty in print.
 
 export default class DocsDocument extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		return docModel(this.ctx.store, String(props.solo || ''));
 	}
 }

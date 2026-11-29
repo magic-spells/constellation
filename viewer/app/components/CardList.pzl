@@ -82,14 +82,14 @@ export default class CardList extends PuzzleView {
 		this._folder = null;
 	}
 
-	data(params, props) {
+	data({ params, props }) {
 		const folder = props.folder;
 		const type = typeForFolder(folder);
 		const meta = type ? TYPE_META[type] : undefined;
 
 		if (this._folder !== folder) {
 			this._folder = folder;
-			this.setData('filter', '');
+			this.setState('filter', '');
 		}
 		const filter = this.getData().filter ?? '';
 
@@ -145,7 +145,7 @@ export default class CardList extends PuzzleView {
 		// SearchField is controlled: it reports the new text, we own it. data()
 		// derives `rows` from it, so the refresh is what actually narrows the list.
 		setFilter: (value) => {
-			this.setData('filter', value);
+			this.setState('filter', value);
 			this.refresh();
 		},
 

@@ -73,7 +73,7 @@ const BADGE_VARIANT = {
 };
 
 export default class KanbanCard extends PuzzleView {
-  data(params, props) {
+  data({ params, props }) {
     const card = props.card || {};
 
     return {

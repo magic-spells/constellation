@@ -49,7 +49,7 @@ import { formatNumber, t, tParts } from '../lib/i18n.js';
 //   playing  whether the trace is auto-advancing
 
 export default class AtlasTrace extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const index = Number(props.index ?? 0);
 		const total = Number(props.total ?? 0);
 		const stop = props.stop ?? null;

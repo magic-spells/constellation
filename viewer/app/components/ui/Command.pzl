@@ -261,7 +261,7 @@ export default class Command extends PuzzleView {
     this._scrim = null;
     this._returnFocus = null;
     // Seed local UI state so the first data() run can read it back.
-    this.setData({ query: '', activeIndex: -1 });
+    this.setState({ query: '', activeIndex: -1 });
   }
 
   // Normalize `items` into a flat render list (`rows` — a mix of group headings
@@ -356,7 +356,7 @@ export default class Command extends PuzzleView {
     return { rows, options };
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const prev = this.getData();
     const query = prev.query ?? '';
     const activeIndex = prev.activeIndex ?? -1;
@@ -381,7 +381,7 @@ export default class Command extends PuzzleView {
     // Keep the local layer in step so arrow keys start from what is highlighted.
     // Terminates: setData() rerenders WITHOUT re-running data(), and the next
     // data() run reads the seated index back, so the condition is already false.
-    if (resolved !== activeIndex) this.setData({ activeIndex: resolved });
+    if (resolved !== activeIndex) this.setState({ activeIndex: resolved });
 
     // Precompute per-row presentation. The template renders every row through
     // one shared <div> wrapper (a {#for} body needs a single element root), so
@@ -722,7 +722,7 @@ export default class Command extends PuzzleView {
   _setQuery(query, event) {
     const { options } = this._build(this.props, query);
     this._scrollActive = false;
-    this.setData({ query, activeIndex: this._firstEnabled(options) });
+    this.setState({ query, activeIndex: this._firstEnabled(options) });
     this.refresh();
     // Local: report the query so a server-backed palette can drive its own
     // (debounced) search and feed new `items` back down. Fired after the local
@@ -756,7 +756,7 @@ export default class Command extends PuzzleView {
   _resetForOpen() {
     const { options } = this._build(this.props, '');
     this._scrollActive = false;
-    this.setData({ query: '', activeIndex: this._firstEnabled(options) });
+    this.setState({ query: '', activeIndex: this._firstEnabled(options) });
     this.refresh();
   }
 
@@ -843,7 +843,7 @@ export default class Command extends PuzzleView {
   _setActive(i, scroll) {
     if (i < 0) return;
     this._scrollActive = !!scroll;
-    this.setData({ activeIndex: i });
+    this.setState({ activeIndex: i });
     this.refresh();
   }
 

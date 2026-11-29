@@ -121,7 +121,7 @@ export default class ConstellationView extends PuzzleView {
   created() {
     // Reactive state drives template overlays only. Everything painted per-frame
     // stays in plain instance fields below.
-    this.setData({
+    this.setState({
       focused: null,
       hovered: null,
       query: '',
@@ -299,7 +299,7 @@ export default class ConstellationView extends PuzzleView {
     const data = this.getData();
     if (data.resultsKey !== this.resultsKey) {
       this.resultsKey = data.resultsKey;
-      if (data.activeResult !== -1) this.setData({ activeResult: -1 });
+      if (data.activeResult !== -1) this.setState({ activeResult: -1 });
       this.requestDraw();
     }
   }
@@ -345,7 +345,7 @@ export default class ConstellationView extends PuzzleView {
     onCanvasKey: (event) => this.onCanvasKey(event),
     onSearchKey: (event) => this.onSearchKey(event),
     selectResult: (handle) => this.selectResult(handle),
-    activateResult: (index) => this.setData({ activeResult: index }),
+    activateResult: (index) => this.setState({ activeResult: index }),
     zoomIn: () => this.zoomBy(1.25),
     zoomOut: () => this.zoomBy(0.8),
     fitAll: () => this.fitAll(),
@@ -602,7 +602,7 @@ export default class ConstellationView extends PuzzleView {
       after = ego;
     } else {
       if (focused) {
-        this.setData({ focused: null });
+        this.setState({ focused: null });
         this.refresh();
       }
       this.egoSet = null;
@@ -624,7 +624,7 @@ export default class ConstellationView extends PuzzleView {
 
   // ── Search ────────────────────────────────────────────────────────────────
   selectResult(handle) {
-    this.setData({ query: '', activeResult: -1 });
+    this.setState({ query: '', activeResult: -1 });
     this.focusNode(handle);
   }
 
@@ -633,17 +633,17 @@ export default class ConstellationView extends PuzzleView {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       if (results.length) {
-        this.setData({ activeResult: Math.min(activeResult + 1, results.length - 1) });
+        this.setState({ activeResult: Math.min(activeResult + 1, results.length - 1) });
       }
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      this.setData({ activeResult: Math.max(activeResult - 1, -1) });
+      this.setState({ activeResult: Math.max(activeResult - 1, -1) });
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const pick = activeResult >= 0 ? results[activeResult] : results[0];
       if (pick) this.selectResult(pick.handle);
     } else if (event.key === 'Escape') {
-      this.setData({ query: '', activeResult: -1 });
+      this.setState({ query: '', activeResult: -1 });
       this.refresh();
       event.currentTarget.blur();
     }
@@ -662,7 +662,7 @@ export default class ConstellationView extends PuzzleView {
       hops,
       this.orderedTypes(this.nodes),
     );
-    this.setData({ focused: handle });
+    this.setState({ focused: handle });
     this.refresh();
     this.egoSet = ego;
 
@@ -691,7 +691,7 @@ export default class ConstellationView extends PuzzleView {
   clearFocus() {
     if (this.getData().focused === null) return;
     const before = this.currentVisible();
-    this.setData({ focused: null });
+    this.setState({ focused: null });
     this.refresh();
     this.egoSet = null;
     this.beginTransition(before, new Set(this.nodes.map((n) => n.handle)), () => {
@@ -1098,7 +1098,7 @@ export default class ConstellationView extends PuzzleView {
       const hit = this.findNodeAt(event.clientX, event.clientY);
       const handle = hit ? hit.handle : null;
       if (handle !== this.getData().hovered) {
-        this.setData({ hovered: handle });
+        this.setState({ hovered: handle });
         this.requestDraw();
       }
       if (this.canvasEl) this.canvasEl.style.cursor = hit ? 'pointer' : 'grab';

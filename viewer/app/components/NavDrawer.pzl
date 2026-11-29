@@ -100,7 +100,7 @@ export default class NavDrawer extends PuzzleView {
     this._openState = false;
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const items = Array.isArray(props.items) ? props.items : [];
     return {
       titleId: this._titleId,

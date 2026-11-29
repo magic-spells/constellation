@@ -49,7 +49,7 @@ const PATH = {
 };
 
 export default class TasksHeader extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const active = props.active === 'list' ? 'list' : 'board';
 		return {
 			active,

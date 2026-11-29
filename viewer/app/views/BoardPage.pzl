@@ -22,7 +22,7 @@
 
   <!-- Where the preview dialog mounts (`#/board/card/HANDLE`). The board stays
        put underneath it — see the child routes in routes.js. -->
-  <Slot/>
+  <Outlet/>
 </puzzle-view>
 
 <script>

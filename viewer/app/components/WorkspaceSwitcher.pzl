@@ -128,7 +128,7 @@ const ROW_DOWN = 'cursor-not-allowed opacity-60';
 export default class WorkspaceSwitcher extends PuzzleView {
   _id = `workspace-${++uid}`;
 
-  data(params, props) {
+  data({ params, props }) {
     const model = workspaceModel(props.plans, props.active || '', props.projectName || '');
     const open = model.switchable && this.getData()?.open === true;
     const pos = this.getData()?.pos;
@@ -172,7 +172,7 @@ export default class WorkspaceSwitcher extends PuzzleView {
   _open() {
     const rect = this.refs.trigger?.getBoundingClientRect();
     const pos = rect ? { left: Math.round(rect.left), top: Math.round(rect.bottom + 4) } : null;
-    this.setData({ open: true, pos });
+    this.setState({ open: true, pos });
     this.refresh();
     requestAnimationFrame(() => {
       const items = this._items();
@@ -182,7 +182,7 @@ export default class WorkspaceSwitcher extends PuzzleView {
 
   _close(refocus) {
     if (!this.getData()?.open) return;
-    this.setData({ open: false });
+    this.setState({ open: false });
     this.refresh();
     if (refocus) this.refs.trigger?.focus();
   }

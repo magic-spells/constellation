@@ -298,7 +298,7 @@ export default class CardPage extends PuzzleView {
 	}
 
 	_setDeleting(deleting) {
-		this.setData('deleting', deleting);
+		this.setState('deleting', deleting);
 		this.refresh();
 	}
 

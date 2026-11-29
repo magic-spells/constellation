@@ -88,7 +88,7 @@ const BTN_OUTLINE =
   'border border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-sunken';
 
 export default class AlertDialog extends PuzzleView {
-  data(params, props) {
+  data({ params, props }) {
     // Stable id generated once per instance so label/description wiring survives
     // re-renders.
     const id = (this._id ??= `pp-alertdialog-${++uid}`);

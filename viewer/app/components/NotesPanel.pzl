@@ -34,7 +34,7 @@ import { tParts } from '../lib/i18n.js';
 // for, which is the point of the panel on a young plan.
 
 export default class NotesPanel extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const model = props.model ?? {};
 		const rows = Array.isArray(model.rows) ? model.rows : [];
 

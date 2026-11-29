@@ -29,7 +29,7 @@ const VARIANT = {
 };
 
 export default class Skeleton extends PuzzleView {
-  data(params, props) {
+  data({ params, props }) {
     return {
       classes: [
         BASE,

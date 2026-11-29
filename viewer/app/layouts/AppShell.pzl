@@ -121,7 +121,7 @@
             <CardList folder={ activeFolder } activeHandle={ activeHandle } @create={ createCard }/>
           {/if}
         </div>
-        <div slot="second" class={ detailClass }><Slot/></div>
+        <div slot="second" class={ detailClass }><Outlet/></div>
       </SplitPanel>
     </main>
   </div>
@@ -447,7 +447,7 @@ export default class AppShell extends PuzzleView {
 
 	_setPalette(open) {
 		if (this.getData().paletteOpen === open) return;
-		this.setData('paletteOpen', open);
+		this.setState('paletteOpen', open);
 		this.refresh();
 	}
 
@@ -530,11 +530,11 @@ export default class AppShell extends PuzzleView {
 		closePalette: () => this._setPalette(false),
 
 		createCard: (type) => {
-			this.setData({ createType: type, createOpen: true });
+			this.setState({ createType: type, createOpen: true });
 			this.refresh();
 		},
 		closeCreate: () => {
-			this.setData('createOpen', false);
+			this.setState('createOpen', false);
 			this.refresh();
 		},
 	};

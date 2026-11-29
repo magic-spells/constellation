@@ -30,7 +30,7 @@ import { isNarrow, NARROW } from '../lib/narrow.js';
 // card would hide the list the reader came to pick from.
 
 export default class TypeIntro extends PuzzleView {
-	data(params) {
+	data({ params }) {
 		const folder = params.folder;
 		const type = typeForFolder(folder);
 		const meta = type ? TYPE_META[type] : undefined;

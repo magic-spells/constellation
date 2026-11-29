@@ -161,7 +161,7 @@ export default class AtlasView extends PuzzleView {
     // data() returns: data()'s output is merged back into the data store, so
     // reading `lens` here would read the previously RESOLVED value and the
     // config default could never apply. Same trap as `trace` (see stepTrace).
-    this.setData({
+    this.setState({
       hovered: null,
       lensChoice: null,
       engineChoice: null,
@@ -193,7 +193,7 @@ export default class AtlasView extends PuzzleView {
     this.resize = () => this.resizeCanvas();
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const store = this.ctx.store;
     const index = planIndex(store);
     // findOne, not peekRecord: this must re-run when the atlas config and
@@ -396,7 +396,7 @@ export default class AtlasView extends PuzzleView {
   }
 
   startTrace(handle) {
-    this.setData({ traceFlow: handle, traceIndex: 0, tracePlaying: false, hovered: null });
+    this.setState({ traceFlow: handle, traceIndex: 0, tracePlaying: false, hovered: null });
     this.goToStep(0);
   }
 
@@ -406,19 +406,19 @@ export default class AtlasView extends PuzzleView {
     const current = this.getData().traceIndex ?? 0;
     const next = Math.max(0, Math.min(current + delta, total - 1));
     if (next === current) return;
-    this.setData({ traceIndex: next });
+    this.setState({ traceIndex: next });
     this.goToStep(next);
   }
 
   toggleTrace() {
     const playing = !this.getData().tracePlaying;
-    this.setData({ tracePlaying: playing });
+    this.setState({ tracePlaying: playing });
     this.lastAdvance = clockNow();
     this.requestDraw();
   }
 
   endTrace() {
-    this.setData({ traceFlow: null, traceIndex: 0, tracePlaying: false });
+    this.setState({ traceFlow: null, traceIndex: 0, tracePlaying: false });
     this.requestDraw();
   }
 
@@ -541,7 +541,7 @@ export default class AtlasView extends PuzzleView {
     // Flip the state SYNCHRONOUSLY, inside the click's own tick — a setData that
     // lands after an await is outside the event and does not re-render, which
     // made the first version load three and then keep drawing the paper map.
-    this.setData({ engineChoice: engine, engine });
+    this.setState({ engineChoice: engine, engine });
     this.three?.dispose?.();
     this.three = null;
 
@@ -550,7 +550,7 @@ export default class AtlasView extends PuzzleView {
         await loadThree();
       } catch {
         // Fall back rather than leaving a blank canvas.
-        this.setData({ engineChoice: 'flat', engine: 'flat' });
+        this.setState({ engineChoice: 'flat', engine: 'flat' });
         return;
       }
       if (!this.isMounted) return;
@@ -579,7 +579,7 @@ export default class AtlasView extends PuzzleView {
   setLens(value) {
     const lens = normalizeLens(value);
     if (lens === this.getData().lens) return;
-    this.setData({
+    this.setState({
       lensChoice: lens,
       lens,
       lensHint: lensHint(lens),
@@ -644,7 +644,7 @@ export default class AtlasView extends PuzzleView {
     if (now - (this.lastAdvance ?? 0) < STEP_DWELL) return;
     this.lastAdvance = now;
     if ((data.traceIndex ?? 0) >= this.traceTotal() - 1) {
-      this.setData({ tracePlaying: false });
+      this.setState({ tracePlaying: false });
       return;
     }
     this.stepTrace(1);
@@ -804,7 +804,7 @@ export default class AtlasView extends PuzzleView {
       const hit = this.pickAt(event.clientX, event.clientY);
       const handle = hit?.handle ?? null;
       if (handle !== this.getData().hovered) {
-        this.setData({ hovered: handle });
+        this.setState({ hovered: handle });
         this.requestDraw();
       }
       const el = this.activeCanvas();
