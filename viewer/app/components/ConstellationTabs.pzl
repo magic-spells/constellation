@@ -51,7 +51,7 @@ const PATH = {
 };
 
 export default class ConstellationTabs extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const active = props.active === 'atlas' ? 'atlas' : 'graph';
 		return {
 			active,

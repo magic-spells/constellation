@@ -35,7 +35,7 @@ import { folderForType } from '../lib/types.js';
 // shorter.
 
 export default class DeleteCardDialog extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const handle = String(props.handle || '');
 		const store = this.ctx.store;
 		const card = handle ? store.findOne('card', handle) : null;

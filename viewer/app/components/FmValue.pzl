@@ -54,7 +54,7 @@ import { PuzzleView } from '@magic-spells/puzzle';
 import { hrefForHandle, isHandle } from '../lib/types.js';
 
 export default class FmValue extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const value = props.value;
 		const stringValue = typeof value === 'string' ? value : '';
 		const isHandleValue = typeof value === 'string' && isHandle(value);

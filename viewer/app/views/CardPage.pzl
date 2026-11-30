@@ -297,11 +297,6 @@ export default class CardPage extends PuzzleView {
 		void savePatch(this.ctx.store, card.handle, patch, card.mtime);
 	}
 
-	_setDeleting(deleting) {
-		this.setData('deleting', deleting);
-		this.refresh();
-	}
-
 	// A field value is YAML: the edit buffer holds source text and the parse is
 	// what decides the type, so `3` saves a number, `[a, b]` a list, and an empty
 	// buffer saves null — which the server's deep merge reads as "delete the key".
@@ -370,8 +365,8 @@ export default class CardPage extends PuzzleView {
 		saveName: (next) => this._patch({ name: next.trim() || null }),
 		saveKind: (next) => this._patch({ kind: next.trim() || null }),
 		saveBody: (next) => this._patch({ body: next }),
-		askDelete: () => this._setDeleting(true),
-		closeDelete: () => this._setDeleting(false),
+		askDelete: () => this.setState('deleting', true),
+		closeDelete: () => this.setState('deleting', false),
 
 		saveField: (key, raw) => {
 			const parsed = this._parseYaml(raw);

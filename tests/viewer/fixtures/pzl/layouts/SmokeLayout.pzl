@@ -1,5 +1,5 @@
 <puzzle-view>
-	<div class="smoke-layout"><Slot /></div>
+	<div class="smoke-layout"><Outlet /></div>
 </puzzle-view>
 
 <script>

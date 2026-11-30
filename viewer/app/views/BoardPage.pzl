@@ -22,7 +22,7 @@
 
   <!-- Where the preview dialog mounts (`#/board/card/HANDLE`). The board stays
        put underneath it — see the child routes in routes.js. -->
-  <Slot/>
+  <Outlet/>
 </puzzle-view>
 
 <script>
@@ -45,7 +45,7 @@ import { statusLabel } from '../lib/status.js';
 // A card opens its full content as a preview dialog that MORPHS out of the card
 // you clicked (puzzle D55). Three things make that work and they have to agree:
 //
-//   1. The dialog is a CHILD ROUTE in the <Slot/> above, so this view — and the
+//   1. The dialog is a CHILD ROUTE in the <Outlet/> above, so this view — and the
 //      clicked card — survives the dialog's whole lifetime and the blob has
 //      something to fly back into. See routes.js.
 //   2. `href` therefore points at that child route, not at the card page. It is

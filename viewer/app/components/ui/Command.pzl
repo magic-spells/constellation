@@ -123,14 +123,14 @@ import { t } from '../../lib/i18n.js';
 // showModal() traps focus and inerts the page, the top layer and ::backdrop
 // come free, and Escape arrives as the `cancel` event. Filtering,
 // grouping, ranking, and roving keyboard navigation are Puzzle-native: local UI
-// state (query, activeIndex) via setData + refresh(), imperative DOM only for the
+// state (query, activeIndex) via setState, imperative DOM only for the
 // native APIs (showModal/close/focus/scrollIntoView).
 //
 //   <Command
 //     open={ open }
 //     items={ commands }
 //     @select={ (value) => runCommand(value) }
-//     @close={ () => this.setData('open', false) } />
+//     @close={ closeCommand } />
 //
 // Each `items` entry is { value, label, group?, keywords?, disabled?, hint? }:
 //   value     — passed back to @select on activation
@@ -200,7 +200,7 @@ import { t } from '../../lib/i18n.js';
 //   onHotkey: (e) => {
 //     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
 //       e.preventDefault();
-//       this.setData('cmdOpen', true);
+//       this.setState('cmdOpen', true);
 //     }
 //   }
 let uid = 0;
@@ -261,7 +261,7 @@ export default class Command extends PuzzleView {
     this._scrim = null;
     this._returnFocus = null;
     // Seed local UI state so the first data() run can read it back.
-    this.setData({ query: '', activeIndex: -1 });
+    this.setState({ query: '', activeIndex: -1 });
   }
 
   // Normalize `items` into a flat render list (`rows` — a mix of group headings
@@ -356,32 +356,22 @@ export default class Command extends PuzzleView {
     return { rows, options };
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const prev = this.getData();
     const query = prev.query ?? '';
     const activeIndex = prev.activeIndex ?? -1;
 
     const { rows, options } = this._build(props, query);
 
-    // Local: re-seat the active row when the current index no longer resolves to
-    // an enabled option. Required for ASYNC item sources: onInput seats the index
-    // against the items present at keystroke time, which for a server-backed
-    // palette is the empty/stale set, so it lands at -1 — and when the results
-    // arrive as new props nothing re-seats it. Nothing is highlighted and ENTER
-    // DOES NOTHING until the user presses an arrow key. A parent cannot fix this
-    // (there is no activeIndex prop), so the fallback belongs here, where it also
-    // covers items shrinking under a stale index.
-    let resolved =
+    // -1 (each keystroke and open), a stale index or a disabled row: reseat.
+    // Async items arriving as props reseat here too.
+    const resolved =
       activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled
         ? activeIndex
         : this._firstEnabled(options);
 
     const activeOpt = resolved >= 0 ? options[resolved] : null;
     if (activeOpt) activeOpt.active = true;
-    // Keep the local layer in step so arrow keys start from what is highlighted.
-    // Terminates: setData() rerenders WITHOUT re-running data(), and the next
-    // data() run reads the seated index back, so the condition is already false.
-    if (resolved !== activeIndex) this.setData({ activeIndex: resolved });
 
     // Precompute per-row presentation. The template renders every row through
     // one shared <div> wrapper (a {#for} body needs a single element root), so
@@ -720,13 +710,12 @@ export default class Command extends PuzzleView {
   // Every query change — typed into the input, or held during the flight —
   // re-filters, reseats the active row and reports out.
   _setQuery(query, event) {
-    const { options } = this._build(this.props, query);
     this._scrollActive = false;
-    this.setData({ query, activeIndex: this._firstEnabled(options) });
+    this.setState({ query, activeIndex: -1 });
+    // Render now: an Enter in the same frame must see the new rows.
     this.refresh();
     // Local: report the query so a server-backed palette can drive its own
-    // (debounced) search and feed new `items` back down. Fired after the local
-    // commit so a purely client-side palette is unaffected.
+    // (debounced) search and feed new `items` back down.
     const { input } = this.props;
     if (typeof input === 'function') input(query, event);
   }
@@ -753,10 +742,10 @@ export default class Command extends PuzzleView {
     else el.removeAttribute('data-visible');
   }
 
+  // refresh(), not just setState(): the open edge must not paint last time's rows.
   _resetForOpen() {
-    const { options } = this._build(this.props, '');
     this._scrollActive = false;
-    this.setData({ query: '', activeIndex: this._firstEnabled(options) });
+    this.setState({ query: '', activeIndex: -1 });
     this.refresh();
   }
 
@@ -843,8 +832,7 @@ export default class Command extends PuzzleView {
   _setActive(i, scroll) {
     if (i < 0) return;
     this._scrollActive = !!scroll;
-    this.setData({ activeIndex: i });
-    this.refresh();
+    this.setState({ activeIndex: i });
   }
 
   _scrollActiveIntoView() {
@@ -857,8 +845,7 @@ export default class Command extends PuzzleView {
 
   events = {
     // Every keystroke re-filters and reseats the active row on the first enabled
-    // result (per spec). setData writes the local layer; refresh() re-runs data()
-    // so the ranked/grouped rows recompute.
+    // result (per spec): data() reads both keys, so the write re-runs it.
     onInput: (event) => this._setQuery(event.target.value, event),
 
     moveDown: () => this._move(1),

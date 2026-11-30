@@ -6,7 +6,7 @@
     @focusin={ onFocusIn }
     @focusout={ onFocusOut(event) }
     @keydown:escape={ onEscape(event) }>
-    <Slot/>
+    <Children/>
     {#if visible}
       <span class={ panelClass } id={ tipId } role="tooltip" data-tooltip-panel>
         { text }
@@ -19,7 +19,7 @@
 <script>
 import { PuzzleView } from '@magic-spells/puzzle';
 
-// Tooltip — a hover/focus text hint that WRAPS its target (the default <Slot/>,
+// Tooltip — a hover/focus text hint that WRAPS its target (its <Children/>,
 // usually a caller-provided button). It is text-only BY DESIGN: the `text` prop
 // is required, and there is no content slot for the hint — a tooltip that can hold
 // arbitrary interactive markup is a popover, use Popover for that.
@@ -77,7 +77,7 @@ export default class Tooltip extends PuzzleView {
     this._timer = null; // pending show timer (pointerenter → delay → show)
     // Seed local UI state so the first data() run can read it back. `placement`
     // is the effective (possibly flipped) side; null while hidden = "use `side`".
-    this.setData({ visible: false, placement: null });
+    this.setState({ visible: false, placement: null });
   }
 
   // Wire aria-describedby onto the slotted target (see the file comment). The
@@ -104,7 +104,7 @@ export default class Tooltip extends PuzzleView {
     }
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const prev = this.getData();
     const visible = !!prev.visible;
     const side = PLACEMENT[props.side] ? props.side : 'top';
@@ -138,8 +138,7 @@ export default class Tooltip extends PuzzleView {
     }
     if (this.getData().visible) return;
     const side = this._side();
-    this.setData({ visible: true, placement: side });
-    this.refresh();
+    this.setState({ visible: true, placement: side });
 
     // Cheap top<->bottom flip: after the chip renders, if it overflows the
     // viewport on the requested edge and the opposite edge has room, flip. Left
@@ -148,10 +147,7 @@ export default class Tooltip extends PuzzleView {
     requestAnimationFrame(() => {
       if (!this.getData().visible || !this.element) return;
       const next = this._measureFlip(side);
-      if (next !== this.getData().placement) {
-        this.setData({ placement: next });
-        this.refresh();
-      }
+      if (next !== this.getData().placement) this.setState({ placement: next });
     });
   }
 
@@ -161,8 +157,7 @@ export default class Tooltip extends PuzzleView {
       this._timer = null;
     }
     if (!this.getData().visible) return;
-    this.setData({ visible: false, placement: null });
-    this.refresh();
+    this.setState({ visible: false, placement: null });
   }
 
   _measureFlip(side) {

@@ -16,7 +16,7 @@
         {/if}
       </header>
     {/if}
-    <Slot/>
+    <Children/>
     <div class="mt-6 flex justify-end gap-2 empty:mt-0 empty:hidden">
       <Slot name="footer"/>
     </div>
@@ -38,7 +38,7 @@ import { MorphEngine } from '@magic-spells/morph-engine';
 // it only *asks* the parent to close via the `close` callback.
 //
 //   <Dialog open={ open } title="Delete file?" description="This can't be undone."
-//           @close={ () => setData('open', false) }>
+//           @close={ closeDialog }>
 //     <p>The file will be permanently removed.</p>
 //     <Button slot="footer" variant="ghost" @press={ cancel }>Cancel</Button>
 //     <Button slot="footer" variant="destructive" @press={ confirm }>Delete</Button>
@@ -99,7 +99,7 @@ export default class Dialog extends PuzzleView {
   #expectedCloses = 0;
   #nativeClosed = false;
 
-  data(params, props) {
+  data({ params, props }) {
     // Stable id generated once per instance so label/description wiring
     // survives re-renders.
     const id = this._id ??= `pp-dialog-${++uid}`;

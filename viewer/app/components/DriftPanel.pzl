@@ -66,7 +66,7 @@ const BASELINE_KEY = {
 };
 
 export default class DriftPanel extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const model = props.model ?? {};
 		const rows = Array.isArray(model.rows) ? model.rows : [];
 		const untracked = model.untracked ?? null;

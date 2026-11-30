@@ -90,7 +90,7 @@ const VARIANT = {
 let uid = 0;
 
 export default class Tabs extends PuzzleView {
-  data(params, props) {
+  data({ params, props }) {
     const rootId = props.id || (this._id ??= `pieces-tabs-${++uid}`);
     const tabs = props.tabs || [];
     const value = props.value;

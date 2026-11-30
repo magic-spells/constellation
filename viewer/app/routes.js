@@ -52,7 +52,7 @@ export default [
 		name: 'tasks-board',
 		view: BoardPage,
 		layout: AppShell,
-		// The preview dialog is a CHILD route rendered in BoardPage's <Slot/>,
+		// The preview dialog is a CHILD route rendered in BoardPage's <Outlet/>,
 		// not a `{#if}` toggle — that is the shape a shared-element morph needs
 		// (puzzle D55). The board, and with it the clicked card, stays mounted for
 		// the dialog's whole lifetime, so the blob can fly back into the card on

@@ -84,10 +84,10 @@ const TYPES_IN_ORDER = GROUPS.flatMap((group) =>
 export default class CommandPalette extends PuzzleView {
 	created() {
 		this._wasOpen = false;
-		this.setData({ query: '' });
+		this.setState({ query: '' });
 	}
 
-	data(params, props) {
+	data({ params, props }) {
 		const open = props.open === true;
 		const query = this.getData().query ?? '';
 		const q = query.trim().toLowerCase();
@@ -159,7 +159,7 @@ export default class CommandPalette extends PuzzleView {
 		if (open === this._wasOpen) return;
 		this._wasOpen = open;
 		if (open && this.getData().query) {
-			this.setData('query', '');
+			this.setState('query', '');
 			this.refresh();
 		}
 	}
@@ -167,8 +167,7 @@ export default class CommandPalette extends PuzzleView {
 	events = {
 		onQuery: (query) => {
 			if (this.getData().query === query) return;
-			this.setData('query', query);
-			this.refresh();
+			this.setState('query', query);
 		},
 
 		// Activation always dismisses first — the palette is a launcher, not a

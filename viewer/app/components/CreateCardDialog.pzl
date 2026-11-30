@@ -90,7 +90,7 @@ export default class CreateCardDialog extends PuzzleView {
 		this._wasOpen = false;
 	}
 
-	data(params, props) {
+	data({ params, props }) {
 		const type = props.type || '';
 		const open = !!props.open;
 

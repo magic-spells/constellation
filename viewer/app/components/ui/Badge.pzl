@@ -1,5 +1,5 @@
 <puzzle-view>
-  <span class={ classes }><Slot/></span>
+  <span class={ classes }><Children/></span>
 </puzzle-view>
 
 <script>
@@ -24,7 +24,7 @@ const VARIANT = {
 };
 
 export default class Badge extends PuzzleView {
-  data(params, props) {
+  data({ params, props }) {
     return {
       classes: [
         BASE,

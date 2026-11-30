@@ -48,7 +48,7 @@ import { t } from '../lib/i18n.js';
 const TONE = { good: 'good', bad: 'bad', warn: 'warn', muted: 'muted', brand: 'brand' };
 
 export default class HealthStrip extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const model = props.model ?? {};
 		const chips = Array.isArray(model.chips) ? model.chips : [];
 
@@ -76,12 +76,8 @@ export default class HealthStrip extends PuzzleView {
 			if (this.getData().syncing) return;
 			const { sync } = this.props;
 			if (typeof sync !== 'function') return;
-			this.setData('syncing', true);
-			this.refresh();
-			Promise.resolve(sync()).finally(() => {
-				this.setData('syncing', false);
-				this.refresh();
-			});
+			this.setState('syncing', true);
+			Promise.resolve(sync()).finally(() => this.setState('syncing', false));
 		},
 	};
 }

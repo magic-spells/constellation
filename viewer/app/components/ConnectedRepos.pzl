@@ -52,7 +52,7 @@ const ROW_DOWN = 'opacity-70';
 const TILE = 'grid size-6 shrink-0 place-items-center rounded-md text-xs font-semibold';
 
 export default class ConnectedRepos extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const list = Array.isArray(props.repos) ? props.repos : [];
 		const loc = typeof location === 'undefined' ? null : location;
 		return {

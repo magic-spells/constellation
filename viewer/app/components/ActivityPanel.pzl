@@ -45,7 +45,7 @@ import Icon from './Icon.pzl';
 // ../lib/dashboard.js. Plan rows carry the cards the commit touched, as links.
 
 export default class ActivityPanel extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const model = props.model ?? {};
 		const rows = Array.isArray(model.rows) ? model.rows : [];
 

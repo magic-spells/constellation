@@ -84,7 +84,7 @@ export default class Editable extends PuzzleView {
 		this._focusPending = false;
 	}
 
-	data(params, props) {
+	data({ params, props }) {
 		const canEdit = this.ctx.store?.findOne('plan', 'plan')?.editable === true;
 		const editing = canEdit && this._editing;
 		const multiline = !!props.multiline;

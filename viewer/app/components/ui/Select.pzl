@@ -102,7 +102,7 @@ import { MorphEngine } from '@magic-spells/morph-engine';
 // listbox ARIA pattern, typeahead, keyboard nav, group labels, dividers, a
 // hidden form input, and the opt-in trigger↔panel morph — but the code shape
 // is Puzzle-native: no custom elements, declarative @event listeners, local
-// state via setData/getData, and callback props out.
+// state via setState/getData, and callback props out.
 //
 //   <Select options={ opts } value={ pet } @change={ setPet } />
 //   <Select options={ opts } name="pet" morph={ true } @change={ setPet } />
@@ -185,7 +185,7 @@ export default class Select extends PuzzleView {
     this._restoreFocus = false; // defer trigger focus to the morph 'hidden' event
     this._scrollActive = false; // scroll the active option into view after next render
     // Seed local UI state so the first data() run can read it back.
-    this.setData({ open: false, activeIndex: -1, placement: 'bottom', maxHeight: 0, panelTop: null });
+    this.setState({ open: false, activeIndex: -1, placement: 'bottom', maxHeight: 0, panelTop: null });
   }
 
   // Outside-pointerdown close: attached only while open (see show/hide). Guarded
@@ -205,7 +205,7 @@ export default class Select extends PuzzleView {
     this._morph = null;
   }
 
-  data(params, props) {
+  data({ params, props }) {
     const prev = this.getData();
     const base = props.id || `pieces-select-${this._uid}`;
     const value = props.value ?? null;
@@ -341,13 +341,12 @@ export default class Select extends PuzzleView {
     if (mode === 'center') {
       // Mount the panel first (unpositioned), then measure and place it — all
       // synchronously inside this event turn, before the frame paints.
-      this.setData({ open: true, activeIndex: ai, placement: 'center', maxHeight: 0, panelTop: null });
+      this.setState({ open: true, activeIndex: ai, placement: 'center', maxHeight: 0, panelTop: null });
       this.refresh();
       this._positionCenter();
     } else {
       const { placement, maxHeight } = this._measurePlacement(mode);
-      this.setData({ open: true, activeIndex: ai, placement, maxHeight, panelTop: null });
-      this.refresh();
+      this.setState({ open: true, activeIndex: ai, placement, maxHeight, panelTop: null });
     }
 
     document.addEventListener('pointerdown', this._onDocPointerDown);
@@ -356,7 +355,7 @@ export default class Select extends PuzzleView {
     if (typeof show === 'function') show();
 
     const morphOn = !!this.props.morph && !this._reducedMotion();
-    // The panel mounts on the setData above; wait one frame so it exists before
+    // The panel mounts on the setState above; wait one frame so it exists before
     // the morph measures it (or before we move focus into it).
     requestAnimationFrame(() => {
       if (!this.getData().open || !this.element) return;
@@ -398,8 +397,7 @@ export default class Select extends PuzzleView {
       this._restoreFocus = restoreFocus;
       this._morph.hide();
     } else {
-      this.setData({ open: false, activeIndex: -1, panelTop: null });
-      this.refresh();
+      this.setState({ open: false, activeIndex: -1, panelTop: null });
       if (restoreFocus) this.element?.querySelector('[data-select-trigger]')?.focus();
     }
   }
@@ -415,7 +413,8 @@ export default class Select extends PuzzleView {
       this._scrollActiveIntoView();
     });
     engine.on('hidden', () => {
-      this.setData({ open: false, activeIndex: -1, panelTop: null });
+      // refresh(): the engine has just restored the panel, so unmount it before it paints.
+      this.setState({ open: false, activeIndex: -1, panelTop: null });
       this.refresh();
       if (this._restoreFocus) {
         this._restoreFocus = false;
@@ -502,7 +501,7 @@ export default class Select extends PuzzleView {
       maxHeight = Math.max(120, window.innerHeight - screenTop - margin);
     }
 
-    this.setData({ panelTop: Math.round(top), maxHeight: Math.floor(maxHeight) });
+    this.setState({ panelTop: Math.round(top), maxHeight: Math.floor(maxHeight) });
     this.refresh();
     if (scrollTop > 0) panel.scrollTop = scrollTop;
   }
@@ -520,8 +519,7 @@ export default class Select extends PuzzleView {
   _setActive(i) {
     if (i < 0) return;
     this._scrollActive = true;
-    this.setData({ activeIndex: i });
-    this.refresh();
+    this.setState({ activeIndex: i });
   }
 
   afterUpdate() {

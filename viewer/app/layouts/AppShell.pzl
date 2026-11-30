@@ -121,7 +121,7 @@
             <CardList folder={ activeFolder } activeHandle={ activeHandle } @create={ createCard }/>
           {/if}
         </div>
-        <div slot="second" class={ detailClass }><Slot/></div>
+        <div slot="second" class={ detailClass }><Outlet/></div>
       </SplitPanel>
     </main>
   </div>
@@ -192,7 +192,7 @@ const CONSTELLATION_ROUTES = new Set(['graph', 'atlas', 'atlas-card']);
 //
 // The content region has three shapes, picked from the route (`_region`):
 //
-//   split      /:folder and /:folder/:handle — a resizable CardList | <Slot/>
+//   split      /:folder and /:folder/:handle — a resizable CardList | <Outlet/>
 //              pair. The list is hosted HERE rather than inside the views so it
 //              survives navigation between the cards it lists (filter text and
 //              scroll position included) and so both routes get it from one
@@ -202,9 +202,9 @@ const CONSTELLATION_ROUTES = new Set(['graph', 'atlas', 'atlas-card']);
 //              routed <puzzle-view> element (see styles/styles.css).
 //   wide       everything else — full width, the view scrolls itself.
 //
-// All three are the SAME SplitPanel, because a template may declare the default
-// slot marker exactly once and <Slot/> is where the router mounts the routed
-// view — putting one in each branch of an {#if} is a compile error. So the two
+// All three are the SAME SplitPanel, because a template may declare <Outlet/>,
+// where the router mounts the routed view, exactly once — putting one in each
+// branch of an {#if} is a compile error. So the two
 // listless shapes collapse the panel instead: `sizes` switches it to controlled
 // [0, 100] with the divider disabled and hidden (`.shell-flat`), and the list
 // pane renders nothing. Leaving `sizes` undefined hands the panel back to its
@@ -217,7 +217,7 @@ const CONSTELLATION_ROUTES = new Set(['graph', 'atlas', 'atlas-card']);
 // itself over as the palette's morph source; ⌘K hands nothing and the palette
 // falls back to the button's `data-morph-source` attribute. CommandPalette owns
 // everything else about the palette. That state is local UI, so it lives in
-// setData and data() reads it back — never in the store.
+// setState and data() reads it back — never in the store.
 
 
 // Icons are SVG path `d` strings on a 24×24 stroked grid (the Sidebar's icon
@@ -447,7 +447,8 @@ export default class AppShell extends PuzzleView {
 
 	_setPalette(open) {
 		if (this.getData().paletteOpen === open) return;
-		this.setData('paletteOpen', open);
+		this.setState('paletteOpen', open);
+		// Open now, so the palette's flight keys catch the next keystroke.
 		this.refresh();
 	}
 
@@ -529,14 +530,8 @@ export default class AppShell extends PuzzleView {
 		},
 		closePalette: () => this._setPalette(false),
 
-		createCard: (type) => {
-			this.setData({ createType: type, createOpen: true });
-			this.refresh();
-		},
-		closeCreate: () => {
-			this.setData('createOpen', false);
-			this.refresh();
-		},
+		createCard: (type) => this.setState({ createType: type, createOpen: true }),
+		closeCreate: () => this.setState('createOpen', false),
 	};
 }
 </script>

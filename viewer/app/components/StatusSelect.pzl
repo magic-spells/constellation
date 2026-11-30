@@ -44,7 +44,7 @@ const BADGE = {
 };
 
 export default class StatusSelect extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const status = props.status || '';
 		const badge = BADGE[status] ?? { variant: 'default', tint: '' };
 

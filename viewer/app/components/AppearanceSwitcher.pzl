@@ -130,14 +130,12 @@ export default class AppearanceSwitcher extends PuzzleView {
   events = {
     toggle: () => {
       const open = !this.getData().open;
-      this.setData({ open });
-      this.refresh();
+      this.setState({ open });
       if (open) requestAnimationFrame(() => this.refs.panel?.focus());
     },
     close: () => {
       if (!this.getData().open) return;
-      this.setData({ open: false });
-      this.refresh();
+      this.setState({ open: false });
       this.refs.trigger?.focus();
     },
     applyChoice: (choice) => set(choice),

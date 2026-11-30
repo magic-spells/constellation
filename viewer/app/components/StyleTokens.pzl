@@ -171,7 +171,7 @@ function primaryFamily(value) {
 }
 
 export default class StyleTokens extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const card = props.card;
 		const raw = card?.frontmatter?.category;
 		const category = typeof raw === 'string' && CATEGORIES.includes(raw) ? raw : 'other';

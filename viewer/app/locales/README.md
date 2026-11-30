@@ -35,7 +35,7 @@ formatted by `Intl` too; only "just now" (`time.justNow`) is a string.
 
 ## Format
 
-Puzzle 0.8 reads these files. A file may nest; nesting is flattened to dotted keys, so
+Puzzle reads these files (D175). A file may nest; nesting is flattened to dotted keys, so
 `{ "card": { "notes": { "title": "Notes" } } }` is the key `card.notes.title`. Values are plain
 text: markup is printed literally, so never add HTML.
 

@@ -77,7 +77,7 @@ import { formatNumber, t, tParts } from '../lib/i18n.js';
 // changelog-shaped is ever read off the RELEASE card — see schemas/release.json.
 
 export default class ReleasePanel extends PuzzleView {
-	data(params, props) {
+	data({ params, props }) {
 		const model = props.model ?? {};
 		const releases = Array.isArray(model.releases) ? model.releases : [];
 
