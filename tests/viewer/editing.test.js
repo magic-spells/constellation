@@ -371,7 +371,7 @@ describe('CreateCardDialog', () => {
 		const { view, pushed, closes } = await mount();
 
 		await typeHandle(view, 'new ticket');
-		await view.click('button.bg-brand');
+		await view.click('button.bg-ink');
 		await settled();
 
 		expect(api.createCard).toHaveBeenCalledTimes(1);
@@ -389,7 +389,7 @@ describe('CreateCardDialog', () => {
 		const name = view.findAll('input.cd-input').at(-1);
 		name.value = 'Ticket exports';
 		name.dispatchEvent(new window.Event('input', { bubbles: true }));
-		await view.click('button.bg-brand');
+		await view.click('button.bg-ink');
 		await settled();
 
 		expect(api.createCard.mock.calls[0][1]).toEqual({
@@ -403,7 +403,7 @@ describe('CreateCardDialog', () => {
 		const { view } = await mount();
 
 		await typeHandle(view, 'not/valid');
-		await view.click('button.bg-brand');
+		await view.click('button.bg-ink');
 		await settled();
 
 		expect(api.createCard).not.toHaveBeenCalled();
@@ -415,7 +415,7 @@ describe('CreateCardDialog', () => {
 	it('asks for a handle before submitting an empty field', async () => {
 		const { view } = await mount();
 
-		await view.click('button.bg-brand');
+		await view.click('button.bg-ink');
 		await settled();
 
 		expect(api.createCard).not.toHaveBeenCalled();
@@ -431,7 +431,7 @@ describe('CreateCardDialog', () => {
 		const { view, closes } = await mount();
 
 		await typeHandle(view, 'tickets');
-		await view.click('button.bg-brand');
+		await view.click('button.bg-ink');
 		await settled();
 
 		expect(view.find('.cd-error').textContent).toContain('already exists');
@@ -474,7 +474,7 @@ describe('DeleteCardDialog', () => {
 	it('deletes on confirm and lands on the type list', async () => {
 		const { view, pushed, closes } = await mount();
 
-		await view.click('button.bg-danger');
+		await view.click('button.bg-danger-solid');
 		await settled();
 
 		expect(api.deleteCard).toHaveBeenCalledTimes(1);
@@ -488,7 +488,7 @@ describe('DeleteCardDialog', () => {
 	it('deletes nothing when the prompt is cancelled', async () => {
 		const { view, closes, pushed } = await mount();
 
-		await view.click('button.bg-surface');
+		await view.click('button.border-border-strong');
 		await settled();
 
 		expect(api.deleteCard).not.toHaveBeenCalled();
