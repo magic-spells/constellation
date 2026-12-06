@@ -6,7 +6,7 @@ category: color
 code_refs:
   - viewer/app/styles/schemes.css
   - viewer/app/styles/pieces.css
-  - viewer/app/styles/themes/dim.css
+  - viewer/app/styles/themes/cool.css
   - viewer/app/styles/themes/warm.css
   - viewer/app/styles/themes/void.css
   - viewer/app/lib/appearance.js
@@ -78,24 +78,26 @@ Dark follows the pieces default order, every step on the navy axis: frame/page
 `#03040a` < sunken `#07080f` < panel/base `#0a0c15` < surface/card `#0e101b` <
 raised `#121522`. `bar-hover` is `color-mix(#03040a 85%, #8d93ad)`. In 1.0 the
 work panel was the page, the darkest layer, so the content read as a hole; 1.1
-changed the dark `page` value (it was `#07080f`). Light is unchanged. Medium
-keeps 1.0's aliases: `surface-panel: var(--color-page)` and
-`surface-raised: var(--color-surface)`.
+changed the dark `page` value (it was `#07080f`). Dim takes Cool's lifted steps (Cool was cut from
+Observatory's dark half); mixed is light with the frame and `bar-*` roles
+set to dark's literals, since Observatory aliases bar ink and lines to the
+panel's.
 
 ## Two axes, not one
 
-Theming is `data-scheme` (observatory, default, dim, warm, void) × `data-theme`
-(light / medium / dark, or unset to follow the OS), applied by `lib/appearance.js`
+Theming is `data-scheme` (observatory, default, cool, warm, void) × `data-theme`
+(dark / dim / mixed / light, or unset to follow the OS), applied by `lib/appearance.js`
 and stamped pre-paint by an inline script in `index.html` so nothing flashes.
-Every token is a `light-dark()` pair; medium takes the dark half and each scheme
-adds a medium block that lifts the grounds.
+Every token is a `light-dark()` pair; dim takes the dark half and lifts the
+grounds, mixed takes the light half and darkens the frame, each in its own
+block per scheme. Saved `dim`/`medium` (0.8 names) read as `cool`/`dim`.
 
 Observatory is ours (`schemes.css`), scoped to `[data-scheme='observatory']`
 rather than `:root` so the picker can preview it on a card, and it restates all
-71 tokens for the same reason. The default palette is `pieces.css`; dim, warm and
+75 tokens for the same reason. The default palette is `pieces.css`; cool, warm and
 void are registry copies in `styles/themes/`, changed only by `puzzle add theme`.
 
-No scheme's light half is paper white, and medium blocks set literals, so print
+No scheme's light half is paper white, and dim/mixed blocks set literals, so print
 redeclares the tokens outright — see [[PAGE-VIEWER-DOCS]].
 
 ## Rules

@@ -6,7 +6,7 @@ category: color
 code_refs:
   - viewer/app/styles/schemes.css
   - viewer/app/styles/pieces.css
-  - viewer/app/styles/themes/dim.css
+  - viewer/app/styles/themes/cool.css
   - viewer/app/styles/themes/warm.css
   - viewer/app/styles/themes/void.css
 tokens:
@@ -55,6 +55,14 @@ notes:
       Re-checked after viewer i18n (#46), the Observatory dark retune (bbbf885) and the header
       language globe (e2004a4); card fixes in f457fd1 and 3ad1a1e.
     sha: 3ad1a1ec1e242169a4743bd17cc36b22e58b9a6c
+  - kind: state
+    text: >-
+      puzzle-pieces 0.11 move: Observatory light is a step darker for AA on the daybreak page and
+      frame (mixed reuses the light panel) — success #407a38, warning #8c6818, danger #bc443c. Dim
+      lifts the status tints (danger #432629, success #213029, warning #3a3021) and raises danger to
+      #ef7b74 (dark: #f59a94); the 1.0 salmon only reaches 3.96:1 on dim's surface. The other
+      palettes are default/cool/warm/void (cool replaces the 0.8 dim palette). Supersedes the
+      earlier state note's light values and its medium sentence.
 verified_at: '2026-10-05T00:02:43.606Z'
 verified_sha: 3ad1a1ec1e242169a4743bd17cc36b22e58b9a6c
 ---
@@ -76,7 +84,7 @@ is `--t-TEST` — which is why status and type never clash on the same screen.
 `danger-ink` is **dark**, not white, in dark mode. On a salmon red that light,
 white text reaches only about 3.3:1 while `#1a0e0f` reaches 5.9:1. Any "fix" that
 makes it white for consistency is a contrast regression. Light mode deepens the
-red to `#c04840`, where white is the right ink and is what it uses.
+red to `#bc443c`, where white is the right ink and is what it uses.
 
 Tints are each hue at 12% over `#07080f` — 1.0's dark page, which is
 `surface-sunken` since the 1.1 depth retune ([[STYLE-COLORS]]) — so they stay
