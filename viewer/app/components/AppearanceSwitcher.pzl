@@ -48,11 +48,8 @@
         <AppearancePicker
           schemes={ schemes }
           modes={ modes }
-          systemOption={ systemOption }
           scheme={ scheme }
           mode={ mode }
-          schemeLegend={ t('appearance.schemeLegend') }
-          modeLegend={ t('appearance.modeLegend') }
           @change={ applyChoice }/>
       </section>
     {/if}
@@ -69,8 +66,9 @@ import { t } from '../lib/i18n.js';
 // AppearancePicker piece in a popover. (Language has its own globe beside it:
 // LanguageSwitcher.pzl.) It
 // replaces 1.0's ThemeControls (a scheme Select plus a system/light/dark
-// toggle): the picker covers both axes, adds pieces 0.8's third mode (medium),
-// and previews every scheme as a live miniature of the shell.
+// toggle): the picker covers both axes — the palette, and the pieces 0.11
+// style (dark, dim, mixed, light, or follow the OS) — and previews every
+// palette and every style as a live miniature of the shell.
 //
 // The picker is controlled; this view wires it to lib/appearance.js — `set()`
 // writes <html>'s attributes, persists, and notifies — and re-renders from
@@ -78,8 +76,8 @@ import { t } from '../lib/i18n.js';
 // the mode follows the system). Adapted from the pieces demo's
 // AppearanceSwitcher, which parks the same popover at the rail's foot.
 //
-// Words: SCHEMES / MODES carry locale keys, translated in data() — which a
-// language switch re-runs, since Puzzle rebuilds the page.
+// Words: SCHEMES / MODES carry locale keys, translated in data() here and in
+// the picker — which a language switch re-runs, since Puzzle rebuilds the page.
 let uid = 0;
 
 // Painted with the panel's roles, not the bar's: the header sits inside the
@@ -105,12 +103,9 @@ export default class AppearanceSwitcher extends PuzzleView {
       panelId: `${this._id}-panel`,
       titleId: `${this._id}-title`,
       triggerClass: [TRIGGER, open ? TRIGGER_OPEN : TRIGGER_IDLE].join(' '),
-      // Labels only: the registry descriptions are a paragraph each, and five
-      // cards of prose push the mode switch out of a header popover. They stay
-      // on SCHEMES for anything else that wants them.
-      schemes: SCHEMES.map((s) => ({ value: s.value, label: t(s.labelKey) })),
-      modes: MODES.map((m) => ({ value: m.value, label: t(m.labelKey), description: t(m.descriptionKey) })),
-      systemOption: { label: t('appearance.mode.system.label'), description: t('appearance.mode.system.description') },
+      // Locale-keyed entries: the picker translates them.
+      schemes: SCHEMES,
+      modes: MODES,
       scheme: scheme.value,
       mode: live.mode,
       schemeLabel: t(scheme.labelKey),

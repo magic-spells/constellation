@@ -143,7 +143,7 @@ export default class SplitPanel extends PuzzleView {
     if (this._overlayTimer) clearTimeout(this._overlayTimer);
   }
 
-  data({ params, props }) {
+  data({ props }) {
     const local = this.getData();
     const authored = this._defaultSizes(props);
     let uncontrolledSizes = local.uncontrolledSizes;

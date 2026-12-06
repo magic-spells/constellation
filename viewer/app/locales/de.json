@@ -25,38 +25,37 @@
 		"modeLegend": "Modus",
 		"scheme": {
 			"observatory": {
-				"label": "Observatorium",
-				"description": "Constellations eigenes – ein tiefblauer Nachthimmel oder, im hellen Modus, ein kühler Tagesanbruch."
+				"label": "Observatorium"
 			},
 			"default": {
-				"label": "Standard",
-				"description": "Kühles Fast-Schwarz mit Navy-Stich und Indigo-Akzent – ausgewogen, edel, hochwertig."
+				"label": "Standard"
 			},
-			"dim": {
-				"label": "Gedämpft",
-				"description": "Blaugrau mit halber Sättigung und weicherer Schrift – die kontrastarme Palette."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Warm",
-				"description": "Elfenbein, Sand und Braun mit tonorangem Akzent – die Claude-Palette."
+				"label": "Warm"
 			},
 			"void": {
-				"label": "Void",
-				"description": "Monochrom von Weiß bis echtem Schwarz – rahmenlos, kontrastreich, wie bei Vercel."
+				"label": "Void"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Hell",
-				"description": "Alles hell – ein hellgrauer Rahmen mit einem weißen Panel darauf."
-			},
-			"medium": {
-				"label": "Mittel",
-				"description": "Sanftes Dunkel – dunkle Struktur, die Flächen auf Mittelgrau angehoben, die Schrift eine Stufe gedämpft."
-			},
 			"dark": {
 				"label": "Dunkel",
 				"description": "Alles dunkel, der Rahmen eine Stufe dunkler als das Panel."
+			},
+			"dim": {
+				"label": "Gedämpft",
+				"description": "Zwischen hell und dunkel – weniger Kontrast, dezenter."
+			},
+			"mixed": {
+				"label": "Gemischt",
+				"description": "Dunklere Seitenleiste mit weißem Hauptbereich."
+			},
+			"light": {
+				"label": "Hell",
+				"description": "Alles hell – ein hellgrauer Rahmen mit einem weißen Panel darauf."
 			},
 			"system": {
 				"label": "System",

@@ -73,7 +73,7 @@ let uid = 0;
 const PANEL =
   'm-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 ' +
   'shadow-xl text-body overscroll-contain ' +
-  '[&::backdrop]:bg-black/50 [&::backdrop]:backdrop-blur-sm';
+  '[&::backdrop]:bg-scrim [&::backdrop]:backdrop-blur-sm';
 
 // Button recipes copied verbatim from Button.pzl so the footer buttons render
 // identically to <Button>. BASE + size md, then the per-variant surface.
@@ -81,14 +81,13 @@ const BTN_BASE =
   'inline-flex items-center justify-center gap-2 whitespace-nowrap select-none ' +
   'rounded-lg font-medium cursor-pointer transition-colors ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 outline-ring focus-visible:outline-ring ' +
-  'disabled:opacity-50 disabled:pointer-events-none h-9 px-4 text-sm';
-const BTN_PRIMARY = 'bg-brand text-brand-ink hover:bg-brand-dark';
-const BTN_DESTRUCTIVE = 'bg-danger text-danger-ink hover:bg-danger-dark';
-const BTN_OUTLINE =
-  'border border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-sunken';
+  'disabled:opacity-50 disabled:cursor-not-allowed h-9 px-4 text-sm';
+const BTN_PRIMARY = 'bg-ink text-page not-disabled:hover:bg-ink/85';
+const BTN_DESTRUCTIVE = 'bg-danger-solid text-danger-solid-ink not-disabled:hover:bg-danger-solid-hover';
+const BTN_OUTLINE = 'border border-border-strong text-ink not-disabled:hover:bg-ink/6';
 
 export default class AlertDialog extends PuzzleView {
-  data({ params, props }) {
+  data({ props }) {
     // Stable id generated once per instance so label/description wiring survives
     // re-renders.
     const id = (this._id ??= `pp-alertdialog-${++uid}`);

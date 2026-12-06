@@ -25,38 +25,37 @@
 		"modeLegend": "モード",
 		"scheme": {
 			"observatory": {
-				"label": "オブザーバトリー",
-				"description": "Constellation独自の配色。ダークは深い紺色の夜空、ライトはひんやりとした夜明けです。"
+				"label": "オブザーバトリー"
 			},
 			"default": {
-				"label": "デフォルト",
-				"description": "ネイビーがかったほぼ黒にインディゴのアクセント。バランスがよく、上品で高級感があります。"
+				"label": "デフォルト"
 			},
-			"dim": {
-				"label": "ディム",
-				"description": "彩度を半分に抑えたブルーグレーと柔らかな文字色。低コントラストの配色です。"
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "ウォーム",
-				"description": "アイボリー、タン、ブラウンにクレイオレンジのアクセント。Claudeの配色です。"
+				"label": "ウォーム"
 			},
 			"void": {
-				"label": "ヴォイド",
-				"description": "白から真っ黒までのモノクロ。枠線がなく高コントラストな、Vercel風の配色です。"
+				"label": "ヴォイド"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "ライト",
-				"description": "すべてが明るいモード。ライトグレーの枠に白いパネルが載ります。"
-			},
-			"medium": {
-				"label": "ミディアム",
-				"description": "柔らかなダーク。構造は暗いまま、背景を中間のグレーまで明るくし、文字を一段暗くします。"
-			},
 			"dark": {
 				"label": "ダーク",
 				"description": "すべてが暗いモード。枠はパネルより一段暗くなります。"
+			},
+			"dim": {
+				"label": "ディム",
+				"description": "ライトとダークの中間。コントラストが低く、控えめです。"
+			},
+			"mixed": {
+				"label": "ミックス",
+				"description": "暗いサイドバーと白いメインパネル。"
+			},
+			"light": {
+				"label": "ライト",
+				"description": "すべてが明るいモード。ライトグレーの枠に白いパネルが載ります。"
 			},
 			"system": {
 				"label": "システム",

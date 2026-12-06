@@ -81,7 +81,7 @@
             aria-selected={ row.ariaSelected }
             aria-disabled={ row.ariaDisabled }
             class={ row.cls }
-            @click={ choose(row, event) }
+            @click={ choose(row) }
             @mouseenter={ hover(row) }>
             {#if row.kind === 'option'}
               <Slot
@@ -159,7 +159,7 @@ import { t } from '../../lib/i18n.js';
 // via the `close` callback.
 //
 // TWO CALLBACKS, TWO MEANINGS:
-//   @select(value, event) — fires when an item is activated (Enter or click).
+//   @select(value) — fires when an item is activated (Enter or click).
 //     The parent decides what happens next, INCLUDING whether to close (flip
 //     `open`). Command does NOT auto-close after a select — a palette often runs
 //     an action and stays open, so that call belongs to the parent.
@@ -356,21 +356,18 @@ export default class Command extends PuzzleView {
     return { rows, options };
   }
 
-  data({ params, props }) {
+  data({ props }) {
     const prev = this.getData();
-    const query = prev.query ?? '';
-    const activeIndex = prev.activeIndex ?? -1;
-
+    const query = prev.query;
     const { rows, options } = this._build(props, query);
 
     // -1 (each keystroke and open), a stale index or a disabled row: reseat.
     // Async items arriving as props reseat here too.
-    const resolved =
-      activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled
-        ? activeIndex
-        : this._firstEnabled(options);
-
-    const activeOpt = resolved >= 0 ? options[resolved] : null;
+    let activeIndex = prev.activeIndex;
+    if (!options[activeIndex] || options[activeIndex].disabled) {
+      activeIndex = options.findIndex((o) => !o.disabled);
+    }
+    const activeOpt = options[activeIndex];
     if (activeOpt) activeOpt.active = true;
 
     // Precompute per-row presentation. The template renders every row through
@@ -407,9 +404,9 @@ export default class Command extends PuzzleView {
       rows,
       options,
       query,
-      // `resolved`, not the raw prev value — Enter and the arrow keys read this,
-      // so returning a stale index is what left Enter inert after an async load.
-      activeIndex: resolved,
+      // The reseated index, not the raw prev value — Enter and the arrow keys read
+      // this, so returning a stale index is what left Enter inert after an async load.
+      activeIndex,
       activeId: activeOpt ? activeOpt.id : false,
       empty: options.length === 0,
       inputId: `${this._base}-input`,
@@ -692,10 +689,10 @@ export default class Command extends PuzzleView {
         this._move(-1);
       } else if (key === 'Backspace') {
         take();
-        this._setQuery(String(this.getData().query ?? '').slice(0, -1), event);
+        this._setQuery(this.getData().query.slice(0, -1));
       } else if (key.length === 1) {
         take();
-        this._setQuery(String(this.getData().query ?? '') + key, event);
+        this._setQuery(this.getData().query + key);
       }
     };
     window.addEventListener('keydown', this._flightKeys, true);
@@ -709,7 +706,7 @@ export default class Command extends PuzzleView {
 
   // Every query change — typed into the input, or held during the flight —
   // re-filters, reseats the active row and reports out.
-  _setQuery(query, event) {
+  _setQuery(query) {
     this._scrollActive = false;
     this.setState({ query, activeIndex: -1 });
     // Render now: an Enter in the same frame must see the new rows.
@@ -717,7 +714,7 @@ export default class Command extends PuzzleView {
     // Local: report the query so a server-backed palette can drive its own
     // (debounced) search and feed new `items` back down.
     const { input } = this.props;
-    if (typeof input === 'function') input(query, event);
+    if (typeof input === 'function') input(query);
   }
 
   // ---- the scrim ------------------------------------------------------------
@@ -807,11 +804,6 @@ export default class Command extends PuzzleView {
 
   // ---- active-row movement --------------------------------------------------
 
-  _firstEnabled(options) {
-    for (let i = 0; i < options.length; i++) if (!options[i].disabled) return i;
-    return -1;
-  }
-
   // Move the active row by `dir`, wrapping around the ends and skipping disabled
   // rows. Starts one step past the current index (or from either edge when
   // nothing is active yet).
@@ -846,7 +838,7 @@ export default class Command extends PuzzleView {
   events = {
     // Every keystroke re-filters and reseats the active row on the first enabled
     // result (per spec): data() reads both keys, so the write re-runs it.
-    onInput: (event) => this._setQuery(event.target.value, event),
+    onInput: (event) => this._setQuery(event.target.value),
 
     moveDown: () => this._move(1),
     moveUp: () => this._move(-1),
@@ -862,7 +854,7 @@ export default class Command extends PuzzleView {
       // Local: mark the close that the parent is about to ask for as a PICK, so
       // it fades instead of flying home (_closeFor).
       this._selected = true;
-      if (typeof select === 'function') select(opt.value, event);
+      if (typeof select === 'function') select(opt.value);
     },
 
     // Pointer hover seats the active row (no scroll — the pointer is already
@@ -873,11 +865,11 @@ export default class Command extends PuzzleView {
       this._setActive(row.optIndex, false);
     },
 
-    choose: (row, event) => {
+    choose: (row) => {
       if (row.kind !== 'option' || row.disabled) return;
       const { select } = this.props;
       this._selected = true; // Local: see onEnter
-      if (typeof select === 'function') select(row.value, event);
+      if (typeof select === 'function') select(row.value);
     },
 
     // Escape (native `cancel`). Always preventDefault so the browser can't close

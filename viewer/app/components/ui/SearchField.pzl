@@ -40,8 +40,8 @@ import { t } from '../../lib/i18n.js';
 
 // SearchField — a type="search" input with a leading (decorative) magnifier and
 // a trailing clear button that appears only while there's a value. Clearing
-// fires `change('', event)` and refocuses the input; pressing Enter fires
-// `submit(value, event)`. The native WebKit cancel button is suppressed so the
+// fires `change('')` and refocuses the input; pressing Enter fires
+// `submit(value)`. The native WebKit cancel button is suppressed so the
 // custom clear button is the only one. Value is controlled via `@change`.
 //
 //   <SearchField value={ q } @change={ setQuery } @submit={ runSearch } />
@@ -56,7 +56,7 @@ const INPUT_CLASS =
   '[&::-webkit-search-cancel-button]:appearance-none';
 
 export default class SearchField extends PuzzleView {
-  data({ params, props }) {
+  data({ props }) {
     const value = props.value ?? '';
     return {
       id: props.id || (this._fallbackId ??= `pp-search-${++uid}`),
@@ -73,19 +73,19 @@ export default class SearchField extends PuzzleView {
   events = {
     handleInput: (event) => {
       const { change } = this.props;
-      if (typeof change === 'function') change(event.target.value, event);
+      if (typeof change === 'function') change(event.target.value);
     },
     handleSubmit: (event) => {
       // IME composition confirm must not act.
       if (event.isComposing) return;
       const { submit } = this.props;
-      if (typeof submit === 'function') submit(event.target.value, event);
+      if (typeof submit === 'function') submit(event.target.value);
     },
     handleClear: (event) => {
       // The clear button and input share the .relative wrapper.
       const input = event.currentTarget.parentElement?.querySelector('input');
       const { change } = this.props;
-      if (typeof change === 'function') change('', event);
+      if (typeof change === 'function') change('');
       if (input) input.focus();
     },
   };

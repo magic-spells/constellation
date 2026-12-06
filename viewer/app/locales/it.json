@@ -25,38 +25,37 @@
 		"modeLegend": "Modalità",
 		"scheme": {
 			"observatory": {
-				"label": "Osservatorio",
-				"description": "Quello di Constellation: un cielo notturno blu notte, o un'alba fredda in modalità chiara."
+				"label": "Osservatorio"
 			},
 			"default": {
-				"label": "Predefinito",
-				"description": "Quasi nero e freddo, con una sfumatura blu notte e un accento indaco: equilibrato, elegante, premium."
+				"label": "Predefinito"
 			},
-			"dim": {
-				"label": "Soffuso",
-				"description": "Grigio-blu a metà saturazione con testo più morbido: la palette a basso contrasto."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Caldo",
-				"description": "Avorio, beige e marrone con un accento arancio argilla: la palette di Claude."
+				"label": "Caldo"
 			},
 			"void": {
-				"label": "Vuoto",
-				"description": "Monocromatico dal bianco al nero puro: senza bordi, alto contrasto, in stile Vercel."
+				"label": "Vuoto"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Chiaro",
-				"description": "Tutto illuminato: una cornice grigio chiaro con sopra un pannello bianco."
-			},
-			"medium": {
-				"label": "Medio",
-				"description": "Scuro morbido: struttura scura con gli sfondi alzati a grigio medio e il testo un tono più attenuato."
-			},
 			"dark": {
 				"label": "Scuro",
 				"description": "Tutto scuro, con la cornice un tono più scura del pannello."
+			},
+			"dim": {
+				"label": "Soffuso",
+				"description": "Tra chiaro e scuro: meno contrasto, più discreto."
+			},
+			"mixed": {
+				"label": "Misto",
+				"description": "La barra laterale scura con un pannello principale bianco."
+			},
+			"light": {
+				"label": "Chiaro",
+				"description": "Tutto illuminato: una cornice grigio chiaro con sopra un pannello bianco."
 			},
 			"system": {
 				"label": "Sistema",

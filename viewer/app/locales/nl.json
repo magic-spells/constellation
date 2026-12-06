@@ -25,38 +25,37 @@
 		"modeLegend": "Modus",
 		"scheme": {
 			"observatory": {
-				"label": "Observatorium",
-				"description": "Het eigen schema van Constellation – een diepblauwe nachthemel, of een koele dageraad in licht."
+				"label": "Observatorium"
 			},
 			"default": {
-				"label": "Standaard",
-				"description": "Koel bijna-zwart met een marineblauwe tint en een indigo accent – evenwichtig, stijlvol, premium."
+				"label": "Standaard"
 			},
-			"dim": {
-				"label": "Gedimd",
-				"description": "Blauwgrijs op halve verzadiging met zachtere tekst – het palet met weinig contrast."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Warm",
-				"description": "Ivoor, zandkleur en bruin met een kleioranje accent – het Claude-palet."
+				"label": "Warm"
 			},
 			"void": {
-				"label": "Leegte",
-				"description": "Monochroom van wit tot echt zwart – zonder randen, veel contrast, à la Vercel."
+				"label": "Leegte"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Licht",
-				"description": "Alles licht – een lichtgrijs kader met een wit paneel erop."
-			},
-			"medium": {
-				"label": "Middel",
-				"description": "Zacht donker – donkere structuur, de vlakken opgetild naar middengrijs en de tekst een stap gedimd."
-			},
 			"dark": {
 				"label": "Donker",
 				"description": "Alles donker, het kader een stap donkerder dan het paneel."
+			},
+			"dim": {
+				"label": "Gedimd",
+				"description": "Tussen licht en donker in: minder contrast, subtieler."
+			},
+			"mixed": {
+				"label": "Gemengd",
+				"description": "De donkere zijbalk met een wit hoofdpaneel."
+			},
+			"light": {
+				"label": "Licht",
+				"description": "Alles licht – een lichtgrijs kader met een wit paneel erop."
 			},
 			"system": {
 				"label": "Systeem",

@@ -25,38 +25,37 @@
 		"modeLegend": "模式",
 		"scheme": {
 			"observatory": {
-				"label": "天文台",
-				"description": "Constellation 专属配色：深色是深海军蓝的夜空，浅色是清冷的破晓。"
+				"label": "天文台"
 			},
 			"default": {
-				"label": "默认",
-				"description": "带海军蓝调的冷色近黑，配靛蓝强调色——均衡、雅致、有质感。"
+				"label": "默认"
 			},
-			"dim": {
-				"label": "柔和",
-				"description": "半饱和度的蓝灰色，文字更柔和——低对比度配色。"
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "暖色",
-				"description": "象牙白、棕褐与咖啡色，配陶土橙强调色——Claude 配色。"
+				"label": "暖色"
 			},
 			"void": {
-				"label": "虚空",
-				"description": "从白到纯黑的单色——无边框、高对比度，Vercel 风格。"
+				"label": "虚空"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "浅色",
-				"description": "全部明亮——浅灰色边框上放一块白色面板。"
-			},
-			"medium": {
-				"label": "中灰",
-				"description": "柔和的深色——保留深色结构，底色提亮到中灰，文字调暗一档。"
-			},
 			"dark": {
 				"label": "深色",
 				"description": "全部深色，边框比面板再暗一档。"
+			},
+			"dim": {
+				"label": "柔和",
+				"description": "介于浅色与深色之间——对比度更低，更柔和。"
+			},
+			"mixed": {
+				"label": "混合",
+				"description": "深色侧边栏配白色主面板。"
+			},
+			"light": {
+				"label": "浅色",
+				"description": "全部明亮——浅灰色边框上放一块白色面板。"
 			},
 			"system": {
 				"label": "系统",

@@ -25,38 +25,37 @@
 		"modeLegend": "Mode",
 		"scheme": {
 			"observatory": {
-				"label": "Observatoire",
-				"description": "La palette maison de Constellation : un ciel nocturne bleu marine profond, ou une aube fraîche en clair."
+				"label": "Observatoire"
 			},
 			"default": {
-				"label": "Par défaut",
-				"description": "Un presque-noir froid teinté de bleu marine, avec un accent indigo : équilibré, élégant, haut de gamme."
+				"label": "Par défaut"
 			},
-			"dim": {
-				"label": "Tamisé",
-				"description": "Gris bleuté à demi-saturation, texte plus doux : la palette à faible contraste."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Chaud",
-				"description": "Ivoire, beige et brun avec un accent orange argile : la palette de Claude."
+				"label": "Chaud"
 			},
 			"void": {
-				"label": "Néant",
-				"description": "Monochrome du blanc au noir absolu : sans bordures, contrasté, façon Vercel."
+				"label": "Néant"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Clair",
-				"description": "Tout est clair : un cadre gris clair qui porte un panneau blanc."
-			},
-			"medium": {
-				"label": "Moyen",
-				"description": "Sombre adouci : structure sombre, fonds remontés au gris moyen et texte atténué d’un cran."
-			},
 			"dark": {
 				"label": "Sombre",
 				"description": "Tout est sombre, le cadre un cran plus foncé que le panneau."
+			},
+			"dim": {
+				"label": "Tamisé",
+				"description": "Entre clair et sombre — moins de contraste, plus discret."
+			},
+			"mixed": {
+				"label": "Mixte",
+				"description": "La barre latérale sombre avec un panneau principal blanc."
+			},
+			"light": {
+				"label": "Clair",
+				"description": "Tout est clair : un cadre gris clair qui porte un panneau blanc."
 			},
 			"system": {
 				"label": "Système",
