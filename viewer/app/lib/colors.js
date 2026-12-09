@@ -110,7 +110,7 @@ export function cssColor(name, fallback = '') {
   probe.style.color = `var(${name})`;
   const direct = computedHex(getComputedStyle(probe).color);
   if (direct) return direct;
-  // A `color-mix()` token (Observatory's derived shell and medium values)
+  // A `color-mix()` token (Observatory's derived shell values)
   // computes in its own space (`oklab(…)`), which the parser above can't read.
   // Mixing the token with itself in srgb is the same colour, and computes to a
   // parseable `color(srgb r g b)` — no canvas, so no fingerprinting noise.

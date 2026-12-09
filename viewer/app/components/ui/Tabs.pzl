@@ -12,7 +12,7 @@
           tabindex={ tab.value === rovingValue ? '0' : '-1' }
           disabled={ tab.disabled }
           class="{ tabBase } {#if tab.value === value}{ tabActive }{/if}{#if tab.value !== value}{ tabInactive }{/if}"
-          @click={ selectTab(tab.value, event) }
+          @click={ selectTab(tab.value) }
           @keydown={ handleKeydown(tab.value, event) }>
           { tab.label }
         </button>
@@ -57,7 +57,7 @@ import { PuzzleView } from '@magic-spells/puzzle';
 //   class    appended to the root element
 //   id       root id + the base for each tab/panel id (counter fallback)
 // Callback:
-//   @change(value, event)  fired on click or keyboard activation
+//   @change(value)  fired on click or keyboard activation
 const ROOT = 'w-full';
 
 // Per-variant class fragments. `list` styles the role="tablist" strip; `base`
@@ -90,7 +90,7 @@ const VARIANT = {
 let uid = 0;
 
 export default class Tabs extends PuzzleView {
-  data({ params, props }) {
+  data({ props }) {
     const rootId = props.id || (this._id ??= `pieces-tabs-${++uid}`);
     const tabs = props.tabs || [];
     const value = props.value;
@@ -148,19 +148,19 @@ export default class Tabs extends PuzzleView {
     if (btns && btns[index]) btns[index].focus();
   }
 
-  activate(index, event) {
+  activate(index) {
     const { tabs } = this.getData();
     const tab = tabs[index];
     if (!tab) return;
     const { change } = this.props;
-    if (typeof change === 'function') change(tab.value, event);
+    if (typeof change === 'function') change(tab.value);
     this.focusTab(index);
   }
 
   events = {
-    selectTab: (value, event) => {
+    selectTab: (value) => {
       const { change } = this.props;
-      if (typeof change === 'function') change(value, event);
+      if (typeof change === 'function') change(value);
     },
 
     handleKeydown: (currentValue, event) => {
@@ -193,7 +193,7 @@ export default class Tabs extends PuzzleView {
       }
 
       if (target === null || target === idx) return;
-      this.activate(target, event);
+      this.activate(target);
     },
   };
 }

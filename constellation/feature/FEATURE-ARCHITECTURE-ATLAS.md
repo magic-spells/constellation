@@ -139,7 +139,7 @@ row.
    the layout and the data model.
 
 The paper look may not need to be a separate mode at all: the viewer already has
-a `data-scheme` axis (observatory, default, warm, void, dim). Drafting-paper
+a `data-scheme` axis (observatory, default, cool, warm, void). Drafting-paper
 could be a scheme the atlas honours rather than a second app.
 
 ## Performance

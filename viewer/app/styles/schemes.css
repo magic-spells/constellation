@@ -1,7 +1,7 @@
 /*
  * Observatory — Constellation's own scheme, and the default.
  *
- * The pieces palettes (default in `pieces.css`, dim / warm / void in `themes/`)
+ * The pieces palettes (default in `pieces.css`, cool / warm / void in `themes/`)
  * are registry copies; edit them only by re-running `puzzle add theme`. This
  * file is ours. It restates every token pieces.css declares under
  * `[data-scheme='observatory']`, the same contract the registry palettes keep:
@@ -14,16 +14,19 @@
  *
  * The first block of 30 is Observatory as it shipped in 1.0 — do not change
  * these values, except the dark grounds, which 1.1 retuned to the pieces depth
- * order (see "Surfaces" below). Pieces 0.8 added the rest (shell roles,
- * raised/base surfaces, on-tint text, wells, shadows); each is derived from the
- * 30, or is the pieces default where a value carries no palette (the alpha
- * family).
+ * order (see "Surfaces" below), and four light halves 1.2 darkened a step to
+ * clear WCAG AA on the daybreak page and frame, which mixed's panel shares:
+ * muted (#6b7390 → Cool's #5c6480, cut from the same grounds), danger, success
+ * and warning. Pieces 0.8 added the rest (shell roles,
+ * raised/base surfaces, on-tint text, wells, shadows) and 0.11 the solid danger
+ * button and the kbd shadow; each is derived from the 30, or is the pieces
+ * default where a value carries no palette (the alpha family, danger-solid).
  *
  * Dark is a deep-navy night sky; light is "daybreak observatory" — cool
  * blue-leaning greys, navy ink, the periwinkle deepened to #3d6bd0 so it clears
  * contrast on pale surfaces. Both halves of every pair are real values, so the
- * light/dark toggle works here like on any other scheme. Medium (pieces 0.8's
- * third mode) has its own block below.
+ * light/dark toggle works here like on any other scheme. Dim and mixed, the
+ * other two pieces 0.11 styles, have their own blocks below.
  */
 
 [data-scheme='observatory'] {
@@ -33,7 +36,7 @@
 	   is the fourth step pieces adds between ink and muted. */
 	--color-ink: light-dark(#232a45, #e6e8f2);
 	--color-body: light-dark(#3a4260, #cfd5e8);
-	--color-muted: light-dark(#6b7390, #8d93ad);
+	--color-muted: light-dark(#5c6480, #8d93ad);
 	--color-faint: light-dark(#9ba3bc, #5a5f78);
 
 	/* Surfaces. Old --bg / --bg-panel / --bg-inset. In light the page is a cool
@@ -56,13 +59,17 @@
 	/* Status: the old viewer's semantic hexes — danger #e0635d (= --t-API),
 	   warning #d9a23c (= --t-DB), success #66b35c (= --t-TEST). `danger-ink` is
 	   dark, not white: on a salmon red that light, white only reaches ~3.3:1. */
-	--color-danger: light-dark(#c04840, #e0635d);
+	--color-danger: light-dark(#bc443c, #e0635d);
 	--color-danger-dark: light-dark(#a83a33, #ef7b74);
 	--color-danger-tint: light-dark(#f6e2e0, #211318);
 	--color-danger-ink: light-dark(#ffffff, #1a0e0f);
-	--color-success: light-dark(#45803d, #66b35c);
+	/* The solid danger BUTTON: the pieces constant in every scheme and style. */
+	--color-danger-solid: #d11f1f;
+	--color-danger-solid-hover: #a41616;
+	--color-danger-solid-ink: #ffffff;
+	--color-success: light-dark(#407a38, #66b35c);
 	--color-success-tint: light-dark(#e0edde, #121c18);
-	--color-warning: light-dark(#8f6a1a, #d9a23c);
+	--color-warning: light-dark(#8c6818, #d9a23c);
 	--color-warning-tint: light-dark(#f4ecd9, #201a14);
 
 	/* Charts: eight of the 21 card-type hues, in the base palette's hue order
@@ -135,44 +142,58 @@
 	--shadow-panel: var(--shadow-contact), var(--shadow-float);
 	--shadow-card: inset 0 1px 0 var(--color-edge-highlight), var(--shadow-contact), var(--shadow-float);
 	--shadow-popover: inset 0 1px 0 var(--color-edge-highlight), var(--shadow-contact), 0 24px 56px -16px var(--color-shadow-popover);
+	--shadow-kbd: inset 0 -1px 0 var(--color-border);
 }
 
 /*
- * MEDIUM — soft dark. `data-theme="medium"` already resolves every pair to its
- * dark half; this lifts the grounds toward Observatory's own muted blue-grey
- * (#8d93ad) and dims the type a stop, so medium reads as the same night sky at
- * dusk rather than falling back to plain dark. Aliases (bar, rail, card)
- * follow the values here on their own.
+ * DIM — `color-scheme: dark` resolves every pair above to its dark half; only
+ * the tokens whose dim value differs are restated (pieces 0.11's contract, the
+ * same two selectors cool.css uses). Observatory's dark grounds, lines and type
+ * are the ones Cool was cut from, so dim lifts them to Cool's dim steps: the
+ * same night sky at dusk. What is Observatory's own is re-derived from its
+ * hues — the brand tint (the rail pill) and the status tints lifted with the
+ * grounds, and danger raised to 1.0's danger-dark, because the salmon red
+ * falls under 4.5:1 once the surface lifts. Aliases (bar-ink, bar-line, rail,
+ * card, border-dashed, the on-tint inks) follow the values here on their own.
  */
-[data-scheme='observatory'][data-theme='medium'],
-[data-theme='medium'] [data-scheme='observatory']:not([data-theme]) {
+[data-scheme='observatory'][data-theme='dim'],
+[data-theme='dim'] [data-scheme='observatory']:not([data-theme]) {
 	color-scheme: dark;
 
-	--color-ink: color-mix(in oklab, #e6e8f2 90%, #8d93ad);
-	--color-body: color-mix(in oklab, #cfd5e8 90%, #8d93ad);
-	--color-muted: color-mix(in oklab, #8d93ad 80%, #e6e8f2);
-	--color-faint: color-mix(in oklab, #5a5f78 80%, #8d93ad);
+	/* Text */
+	--color-ink: #dddfeb;
+	--color-body: #c8cee2;
+	--color-muted: #a2a8be;
+	--color-faint: #646982;
 
-	--color-page: color-mix(in oklab, #07080f 82%, #8d93ad);
-	--color-surface: color-mix(in oklab, #0c0e18 76%, #8d93ad);
-	--color-surface-sunken: color-mix(in oklab, #07080f 86%, #8d93ad);
-	--color-surface-base: color-mix(in oklab, #07080f 79%, #8d93ad);
-	/* Dark gives panel and raised their own values; medium keeps 1.0's aliases. */
-	--color-surface-panel: var(--color-page);
-	--color-surface-raised: var(--color-surface);
+	/* Surfaces */
+	--color-page: #1b1d27;
+	--color-surface: #272a37;
+	--color-surface-sunken: #161821;
+	--color-surface-raised: #272a37;
+	--color-surface-base: #1b1d27;
 
-	--color-brand-tint: color-mix(in oklab, #1b2440 82%, #8ab4ff);
-	--color-danger-tint: color-mix(in oklab, #211318 82%, #e0635d);
-	--color-success-tint: color-mix(in oklab, #121c18 82%, #66b35c);
-	--color-warning-tint: color-mix(in oklab, #201a14 82%, #d9a23c);
+	/* Brand */
+	--color-brand-tint: #2b3a5e;
 
-	--color-border: color-mix(in oklab, #1b1e30 72%, #8d93ad);
-	--color-border-strong: color-mix(in oklab, #2a2e48 70%, #8d93ad);
+	/* Status */
+	--color-danger: #ef7b74;
+	--color-danger-dark: #f59a94;
+	--color-danger-tint: #432629;
+	--color-success-tint: #213029;
+	--color-warning-tint: #3a3021;
 
-	--color-surface-frame: color-mix(in oklab, #07080f 88%, #8d93ad);
-	--color-bar-hover: color-mix(in oklab, #0c0e18 74%, #8d93ad);
+	/* Lines & focus */
+	--color-border: #383c50;
+	--color-border-strong: #454a65;
+
+	/* Shell */
+	--color-surface-frame: #14161f;
+	--color-bar-hover: #292c3a;
+	--color-surface-panel: #1b1d27;
 	--color-shadow-contact: rgb(0 0 0 / 0.35);
 
+	/* Alpha family */
 	--color-well: rgb(0 0 0 / 0.16);
 	--color-well-strong: rgb(0 0 0 / 0.3);
 	--color-well-deep: rgb(0 0 0 / 0.4);
@@ -183,6 +204,26 @@
 	--color-shadow-popover: rgb(0 0 0 / 0.65);
 	--color-shadow-inset: rgb(0 0 0 / 0.4);
 	--color-text-shadow: rgb(0 0 0 / 0.4);
+}
+
+/*
+ * MIXED — `color-scheme: light` resolves every pair to its light half; the
+ * frame and every role drawn on it take their DARK values, so the rail is the
+ * night sky around a daybreak panel. Literal, not aliased: bar-ink and
+ * bar-line alias the panel's ink and border, which are light here. The rail's
+ * active row keeps dark Observatory's brand-tint pill.
+ */
+[data-scheme='observatory'][data-theme='mixed'],
+[data-theme='mixed'] [data-scheme='observatory']:not([data-theme]) {
+	color-scheme: light;
+
+	/* Shell */
+	--color-surface-frame: #03040a;
+	--color-bar-ink: #e6e8f2;
+	--color-bar-muted: #8d93ad;
+	--color-bar-hover: color-mix(in oklab, #03040a 85%, #8d93ad);
+	--color-bar-line: #1b1e30;
+	--color-rail-active: #1b2440;
 }
 
 /*

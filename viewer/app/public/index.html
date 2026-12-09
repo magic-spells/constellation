@@ -6,18 +6,28 @@
   <meta name="color-scheme" content="light dark">
   <title>Constellation</title>
   <!--
-    Pre-paint: puzzle-pieces 0.8 `registry/theme/pre-paint.js`, inlined so the
+    Pre-paint: puzzle-pieces 0.11 `registry/theme/pre-paint.js`, inlined so the
     stored scheme + mode land before first paint (no flash). Local edits:
     `observatory` is in SCHEMES and is the default scheme, and the two keys the
     old ThemeControls wrote (`constellation-scheme`, `constellation-theme`) are
     migrated once into the one JSON key appearance.js reads. The defaults paint
     before storage is read, and a junk stored value is validated and rewritten.
-    Keep SCHEMES in step with app/lib/appearance.js.
+    Keep SCHEMES, MODES and the aliases in step with app/lib/appearance.js.
   -->
   <script data-key="constellation:appearance" data-default-scheme="observatory">
     (function () {
-      var SCHEMES = ['observatory', 'default', 'dim', 'warm', 'void'];
-      var MODES = ['light', 'medium', 'dark'];
+      var SCHEMES = ['observatory', 'default', 'cool', 'warm', 'void'];
+      var MODES = ['dark', 'dim', 'mixed', 'light'];
+      // normalizeScheme / normalizeMode from appearance.js: the 0.8 alias
+      // (palette `dim` is now `cool`, mode `medium` is now `dim`), then the list.
+      var toScheme = function (value) {
+        if (value === 'dim') value = 'cool';
+        return SCHEMES.indexOf(value) !== -1 ? value : null;
+      };
+      var toMode = function (value) {
+        if (value === 'medium') value = 'dim';
+        return MODES.indexOf(value) !== -1 ? value : null;
+      };
       var script = document.currentScript;
       var attr = function (name) {
         return script ? script.getAttribute(name) : null;
@@ -25,8 +35,8 @@
       var key = attr('data-key') || 'puzzle:appearance';
       window.__puzzleAppearance = { key: key, scheme: attr('data-default-scheme'), mode: attr('data-default-mode') };
       var root = document.documentElement;
-      var fallbackScheme = SCHEMES.indexOf(attr('data-default-scheme')) !== -1 ? attr('data-default-scheme') : 'default';
-      var fallbackMode = MODES.indexOf(attr('data-default-mode')) !== -1 ? attr('data-default-mode') : null;
+      var fallbackScheme = toScheme(attr('data-default-scheme')) || 'default';
+      var fallbackMode = toMode(attr('data-default-mode'));
       // Paint the defaults FIRST, so storage that throws or holds junk still
       // gets Observatory rather than the bare pieces palette until boot().
       var paint = function (scheme, mode) {
@@ -34,7 +44,7 @@
         else root.removeAttribute('data-scheme');
         if (mode) {
           root.setAttribute('data-theme', mode);
-          root.style.colorScheme = mode === 'light' ? 'light' : 'dark';
+          root.style.colorScheme = mode === 'light' || mode === 'mixed' ? 'light' : 'dark';
         } else {
           root.removeAttribute('data-theme');
           root.style.colorScheme = '';
@@ -50,7 +60,7 @@
           var oldTheme = localStorage.getItem('constellation-theme');
           if (oldScheme !== null || oldTheme !== null) {
             raw = JSON.stringify({
-              scheme: SCHEMES.indexOf(oldScheme) !== -1 ? oldScheme : fallbackScheme,
+              scheme: toScheme(oldScheme) || fallbackScheme,
               mode: oldTheme === 'light' || oldTheme === 'dark' ? oldTheme : null,
             });
             localStorage.setItem(key, raw);
@@ -60,7 +70,7 @@
         }
         if (raw === null) return;
         // Validate the way appearance.js read() does: a known scheme (a stored
-        // `theme` field counts), a known mode (`mixed` reads as medium), and an
+        // `theme` field counts), a known mode (the aliases apply), and an
         // explicit `mode: null` meaning "follow the OS". Anything else is junk,
         // and junk is rewritten so it cannot repaint the wrong scheme next load.
         var pick = null;
@@ -71,15 +81,14 @@
         }
         var valid = !!pick && typeof pick === 'object' && !Array.isArray(pick);
         if (!valid) pick = {};
-        var scheme = SCHEMES.indexOf(pick.scheme) !== -1 ? pick.scheme : SCHEMES.indexOf(pick.theme) !== -1 ? pick.theme : null;
+        var scheme = toScheme(pick.scheme) || toScheme(pick.theme);
         if (!scheme) {
           valid = false;
           scheme = fallbackScheme;
         }
-        var mode = pick.mode === 'mixed' ? 'medium' : pick.mode;
-        if (pick.mode === null) mode = null;
-        else if (MODES.indexOf(mode) === -1) {
-          if (mode !== undefined) valid = false;
+        var mode = pick.mode === null ? null : toMode(pick.mode);
+        if (mode === null && pick.mode !== null) {
+          if (pick.mode !== undefined) valid = false;
           mode = fallbackMode;
         }
         if (!valid) localStorage.setItem(key, JSON.stringify({ scheme: scheme, mode: mode }));

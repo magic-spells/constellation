@@ -4,7 +4,7 @@
    pieces palettes — registry copies, refreshed with `puzzle add theme`. Must
    come after the Tailwind import. */
 @import './pieces.css';
-@import './themes/dim.css';
+@import './themes/cool.css';
 @import './themes/warm.css';
 @import './themes/void.css';
 
@@ -64,7 +64,7 @@
 	 * would be missing from `:root` in the DEFAULT scheme while every
 	 * `data-scheme` block still declares it — an invisible scheme-dependent
 	 * hole for anything reading tokens through `getComputedStyle` (the canvas
-	 * graph, diagram tinting) or through an alias. Referencing all 71 pieces
+	 * graph, diagram tinting) or through an alias. Referencing all 75 pieces
 	 * tokens once keeps the palette emitted whole.
 	 */
 	:root {
@@ -75,7 +75,8 @@
 			var(--color-brand) var(--color-brand-dark) var(--color-brand-tint) var(--color-brand-ink)
 			var(--color-brand-on-tint)
 			var(--color-danger) var(--color-danger-dark) var(--color-danger-tint) var(--color-danger-ink)
-			var(--color-danger-on-tint)
+			var(--color-danger-on-tint) var(--color-danger-solid) var(--color-danger-solid-hover)
+			var(--color-danger-solid-ink)
 			var(--color-success) var(--color-success-tint)
 			var(--color-warning) var(--color-warning-tint)
 			var(--color-border) var(--color-border-strong) var(--color-border-dashed) var(--color-ring)
@@ -92,7 +93,7 @@
 			var(--color-shadow-drop) var(--color-shadow-popover) var(--color-shadow-inset)
 			var(--color-text-shadow)
 			var(--shadow-float) var(--shadow-contact) var(--shadow-panel) var(--shadow-card)
-			var(--shadow-popover);
+			var(--shadow-popover) var(--shadow-kbd);
 	}
 
 	body {
@@ -312,7 +313,7 @@
  * printing any route from the app itself. A media query and an attribute cannot
  * share one declaration list, so the two are kept side by side deliberately:
  * change them together. The `[data-scheme]` / `[data-theme]` selectors are there
- * only to outrank the scheme and medium-mode blocks whatever the source order.
+ * only to outrank the scheme, dim and mixed blocks whatever the source order.
  */
 :root[data-paper],
 :root[data-scheme][data-paper],
@@ -336,8 +337,8 @@
 	/* Links stay a colour so they read as references, not emphasis. */
 	--color-brand: #1a4fa0;
 	--color-brand-tint: #eef2fa;
-	/* Every literal a medium-mode block sets, back to the pieces light values,
-	   so paper never inherits a dusk tint, well or shadow. */
+	/* Every literal a dim or mixed block sets (bar the rail, never on paper), back to the pieces light values,
+	   so paper never inherits a dusk tint, a dark frame, a well or a shadow. */
 	--color-surface-raised: #fff;
 	--color-surface-base: #fff;
 	--color-brand-dark: #13397a;
@@ -399,9 +400,9 @@
 	/*
 	 * Paper is white, whatever the app is wearing. Redeclaring the semantic
 	 * tokens is the only fix that covers every scheme and mode: flipping
-	 * color-scheme alone would not undo a medium block's literal values or a
+	 * color-scheme alone would not undo a dim or mixed block's literals or a
 	 * scheme's own light half (Observatory's daybreak greys are not paper
-	 * white). The attribute selectors outrank the scheme and medium blocks.
+	 * white). The attribute selectors outrank the scheme, dim and mixed blocks.
 	 */
 	:root,
 	:root[data-scheme],
@@ -424,8 +425,8 @@
 		/* Links stay a colour so they read as references, not emphasis. */
 		--color-brand: #1a4fa0;
 		--color-brand-tint: #eef2fa;
-		/* Every literal a medium-mode block sets, back to the pieces light values,
-		   so paper never inherits a dusk tint, well or shadow. */
+		/* Every literal a dim or mixed block sets (bar the rail, never on paper), back to the pieces light values,
+		   so paper never inherits a dusk tint, a dark frame, a well or a shadow. */
 		--color-surface-raised: #fff;
 		--color-surface-base: #fff;
 		--color-brand-dark: #13397a;

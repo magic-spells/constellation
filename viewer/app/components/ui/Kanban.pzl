@@ -79,7 +79,7 @@ import { t } from '../../lib/i18n.js';
 //   class     merged onto the root
 
 export default class Kanban extends PuzzleView {
-  data({ params, props }) {
+  data({ props }) {
     const cols = Array.isArray(props.columns) ? props.columns : [];
     const fallbackEmpty = props.empty || t('board.column.emptyFallback');
 

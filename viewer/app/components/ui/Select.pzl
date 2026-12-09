@@ -68,7 +68,7 @@
             aria-disabled={ row.ariaDisabled }
             aria-hidden={ row.ariaHidden }
             class={ row.rowClass }
-            @click={ choose(row, event) }>
+            @click={ choose(row) }>
             {#if row.kind === 'option'}
               <span class="flex-1 truncate">{ row.label }</span>
               {#if row.selected}
@@ -205,12 +205,11 @@ export default class Select extends PuzzleView {
     this._morph = null;
   }
 
-  data({ params, props }) {
+  data({ props }) {
     const prev = this.getData();
     const base = props.id || `pieces-select-${this._uid}`;
     const value = props.value ?? null;
-    const activeIndex = prev.activeIndex ?? -1;
-    const open = !!prev.open;
+    const { activeIndex, open } = prev;
 
     // Normalize the options prop into a flat render list (`rows`) plus the
     // interactive-option-only list (`options`) that keyboard nav walks. Each row
@@ -569,13 +568,13 @@ export default class Select extends PuzzleView {
     if (match >= 0) this._setActive(match);
   }
 
-  _selectActive(event) {
+  _selectActive() {
     const { options, activeIndex, value } = this.getData();
     const opt = options[activeIndex];
     if (!opt || opt.disabled) return;
     if (opt.value !== value) {
       const { change } = this.props;
-      if (typeof change === 'function') change(opt.value, event);
+      if (typeof change === 'function') change(opt.value);
     }
     this.hide({ restoreFocus: true });
   }
@@ -636,7 +635,7 @@ export default class Select extends PuzzleView {
         case 'Enter':
         case ' ':
           event.preventDefault();
-          this._selectActive(event);
+          this._selectActive();
           break;
         case 'Tab':
           // Let focus move naturally; just close.
@@ -648,11 +647,11 @@ export default class Select extends PuzzleView {
       }
     },
 
-    choose: (opt, event) => {
+    choose: (opt) => {
       if (opt.kind !== 'option' || opt.disabled) return;
       if (opt.value !== this.getData().value) {
         const { change } = this.props;
-        if (typeof change === 'function') change(opt.value, event);
+        if (typeof change === 'function') change(opt.value);
       }
       this.hide({ restoreFocus: true });
     },

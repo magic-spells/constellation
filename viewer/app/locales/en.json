@@ -16,47 +16,46 @@
 	},
 	"appearance": {
 		"trigger": {
-			"title": "Appearance — scheme and mode",
+			"title": "Appearance — scheme and style",
 			"srLabel": "Appearance: {scheme}, {mode}"
 		},
 		"title": "Appearance",
 		"summary": "{scheme} · {mode}",
 		"schemeLegend": "Scheme",
-		"modeLegend": "Mode",
+		"modeLegend": "Style",
 		"scheme": {
 			"observatory": {
-				"label": "Observatory",
-				"description": "Constellation’s own — a deep-navy night sky, or a cool daybreak in light."
+				"label": "Observatory"
 			},
 			"default": {
-				"label": "Default",
-				"description": "Cool near-black with a navy tint and an indigo accent — balanced, classy, premium."
+				"label": "Default"
 			},
-			"dim": {
-				"label": "Dim",
-				"description": "Blue-grey at half chroma with softer type — the low-contrast palette."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Warm",
-				"description": "Ivory, tan and brown with a clay-orange accent — the Claude palette."
+				"label": "Warm"
 			},
 			"void": {
-				"label": "Void",
-				"description": "Monochrome from white to true black — borderless, high contrast, Vercel-like."
+				"label": "Void"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Light",
-				"description": "Everything lit — a light-grey frame with a white panel on it."
-			},
-			"medium": {
-				"label": "Medium",
-				"description": "Soft dark — dark structure with the grounds lifted to mid grey and the type dimmed a stop."
-			},
 			"dark": {
 				"label": "Dark",
 				"description": "Everything dark, the frame a step darker than the panel."
+			},
+			"dim": {
+				"label": "Dim",
+				"description": "Between light and dark — lower contrast, more subtle."
+			},
+			"mixed": {
+				"label": "Mixed",
+				"description": "The darker sidebar with a white main panel."
+			},
+			"light": {
+				"label": "Light",
+				"description": "Everything lit — a light-grey frame with a white panel on it."
 			},
 			"system": {
 				"label": "System",

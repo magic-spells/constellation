@@ -115,7 +115,7 @@ recede behind the things that describe it.
 
 Observatory re-exports eight of these as `--color-chart-1..8`, ordered to mirror
 the base palette's hue sequence so any chart keeps its slot semantics when the
-scheme changes (default, dim, warm and void keep the pieces chart palette). Three
+scheme changes (default, cool, warm and void keep the pieces chart palette). Three
 more are Observatory's dark-mode status colours in [[STYLE-UTILITY-COLORS]].
 
 The hues are shared across every scheme rather than re-tuned per scheme — they

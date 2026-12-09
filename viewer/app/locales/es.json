@@ -25,38 +25,37 @@
 		"modeLegend": "Modo",
 		"scheme": {
 			"observatory": {
-				"label": "Observatorio",
-				"description": "El propio de Constellation: un cielo nocturno azul marino, o un amanecer frío en modo claro."
+				"label": "Observatorio"
 			},
 			"default": {
-				"label": "Predeterminado",
-				"description": "Casi negro y frío, con un tinte azul marino y un acento índigo: equilibrado, elegante, premium."
+				"label": "Predeterminado"
 			},
-			"dim": {
-				"label": "Tenue",
-				"description": "Gris azulado a media saturación con texto más suave: la paleta de bajo contraste."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "Cálido",
-				"description": "Marfil, canela y marrón con un acento naranja arcilla: la paleta de Claude."
+				"label": "Cálido"
 			},
 			"void": {
-				"label": "Vacío",
-				"description": "Monocromo del blanco al negro puro: sin bordes, alto contraste, al estilo de Vercel."
+				"label": "Vacío"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "Claro",
-				"description": "Todo iluminado: un marco gris claro con un panel blanco encima."
-			},
-			"medium": {
-				"label": "Medio",
-				"description": "Oscuro suave: estructura oscura con los fondos subidos a gris medio y el texto un punto más apagado."
-			},
 			"dark": {
 				"label": "Oscuro",
 				"description": "Todo oscuro, con el marco un tono más oscuro que el panel."
+			},
+			"dim": {
+				"label": "Tenue",
+				"description": "Entre claro y oscuro: menos contraste, más sutil."
+			},
+			"mixed": {
+				"label": "Mixto",
+				"description": "La barra lateral oscura con un panel principal blanco."
+			},
+			"light": {
+				"label": "Claro",
+				"description": "Todo iluminado: un marco gris claro con un panel blanco encima."
 			},
 			"system": {
 				"label": "Sistema",

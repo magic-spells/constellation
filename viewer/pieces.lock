@@ -1,133 +1,133 @@
 {
   "version": 1,
-  "registry": "npm:@magic-spells/puzzle-pieces@0.8.0",
-  "puzzle": "0.8.0",
+  "registry": "npm:@magic-spells/puzzle-pieces@0.11.0",
+  "puzzle": "0.11.0",
   "pieces": {
     "alert-dialog": {
       "files": {
-        "app/components/ui/AlertDialog.pzl": "sha256:c918507879f61637f4e644a9119f0199c51792149a0d59f4d601be0050c09fdd"
+        "app/components/ui/AlertDialog.pzl": "sha256:aaaf36e8e2c601bd06de24d35e5aa0505ea69b03d3d6d2ab5b34c5e2a4a2b7b0"
       }
     },
     "appearance-picker": {
       "files": {
-        "app/components/ui/AppearancePicker.pzl": "sha256:5fe1e92a3e64de53a60c7eb00d5455f9cadd0b9d5d8a76a5792b4c927c831dd2"
+        "app/components/ui/AppearancePicker.pzl": "sha256:2965a383571255f60736b79c5310ec4c22d47257a644a52a26803ccc17ddd4cf"
       }
     },
     "badge": {
       "files": {
-        "app/components/ui/Badge.pzl": "sha256:0d18280ee03d89afe02960db9f558f5d546fb1cb66746a4f71b7ac8e05770c9a"
+        "app/components/ui/Badge.pzl": "sha256:0918565a4b3834bb4376288cee3887b6fc9cd37560c83bc692ed995bdf2235cf"
       }
     },
     "button": {
       "files": {
-        "app/components/ui/Button.pzl": "sha256:6563a9f3c31e9a66a0d902a64fdcc3b4147e072fec710a6f9eaa5e23abb776f1"
+        "app/components/ui/Button.pzl": "sha256:0bda34faedd042b4819591c812868ce4efc122c6905412fa8fd3b20cef44e123"
       }
     },
     "command": {
       "files": {
-        "app/components/ui/Command.pzl": "sha256:1840edecc0510dc306830efb8ac87d8b84fe281d5962bc57ca9822a52022ffee"
+        "app/components/ui/Command.pzl": "sha256:0afe4d71bd0c83317bdf5a2ad3a2cb504ea23bef64117022d6f10ae0d06d2564"
       }
     },
     "description-list": {
       "files": {
-        "app/components/ui/DescriptionList.pzl": "sha256:5f0cb4c1f0443943c66f813d26165096a881b280fa3daeb2823b9b27d8d795ec"
+        "app/components/ui/DescriptionList.pzl": "sha256:58436cbf01bdf6edc70cba49ecd1814d857e5e209ef5e80a4f9d64386b3784ed"
       }
     },
     "dialog": {
       "files": {
-        "app/components/ui/Dialog.pzl": "sha256:3bd37c7340ffc02cd8e10d69f6a6127c1496a4eace80e53921d7c93e7a41bec3"
+        "app/components/ui/Dialog.pzl": "sha256:d562920078b399a6b83fd24cf4029c75a6cc09193e423e7055eb6e9eca3bbb31"
       }
     },
     "empty": {
       "files": {
-        "app/components/ui/Empty.pzl": "sha256:9508da2a54c7de6d95e1a26bfbbcc23dcf83a8e7fcca1b4f003c5dedf39c3c29"
+        "app/components/ui/Empty.pzl": "sha256:8b35215df7ac4d0e42a50bb198db2235d52ff19ba56e675a4a073ccb2545ee3d"
       }
     },
     "kanban": {
       "files": {
-        "app/components/ui/Kanban.pzl": "sha256:d59b4a8da8cd6459fd8d37fb306be5e190eca864cd66dbeeb3eea836c30787ad",
-        "app/components/ui/KanbanCard.pzl": "sha256:ca078ed2199db3f34eb013d738d0cebd116ceaf3cc9d6be4339f8e14d80c78d7"
+        "app/components/ui/Kanban.pzl": "sha256:bec5436c7c4fac4f0f1ebd56c7c2a0c257045aba95d2cdc80ae3f015c8164cda",
+        "app/components/ui/KanbanCard.pzl": "sha256:bfc8fe68df62a9d0bfe8944b57e1703001b1451f36b5cd70297d13ea1c12bd9e"
       }
     },
     "kbd": {
       "files": {
-        "app/components/ui/Kbd.pzl": "sha256:f42f3cea2d7e88d551e0ddc93c290492a79024b920b09f67f97a43bb1d15babd"
+        "app/components/ui/Kbd.pzl": "sha256:b420e0797153e9b814ed450f8fdc34ecf1ff4f1864ef35fa930f18e97120e840"
       }
     },
     "lib/markdown-doc.js": {
       "files": {
-        "app/lib/markdown-doc.js": "sha256:3b67cf1d63cfd89e4696400dbf1eeb1597bca54c3dc299079535ef697b6ca524"
+        "app/lib/markdown-doc.js": "sha256:3422cc508faf76128139e4e940dc50976b16a9f86df9c9cbe292877d242835b9"
       }
     },
     "markdown": {
       "files": {
-        "app/components/ui/Markdown.pzl": "sha256:f43812bcb7d83cdf489aab761ae9205f36e8f3fda48dc9a43dad2830aad187f3"
+        "app/components/ui/Markdown.pzl": "sha256:4e4989db751def599e2399b010805973198542d9b17bd400f33802e435a02e1e"
       }
     },
     "search-field": {
       "files": {
-        "app/components/ui/SearchField.pzl": "sha256:2798cb67c9cc38fdf8c90a1b149404eb1cb301c6f7fc1e7cf779ce7e319f722f"
+        "app/components/ui/SearchField.pzl": "sha256:a28ec9f90801ce7dd3f7b08a7315055e3abdad9f729871d22b301d891da3d74e"
       }
     },
     "select": {
       "files": {
-        "app/components/ui/Select.pzl": "sha256:d3d4833a62fd7c2de5f71e115c9fb0c56386cfe2d9ef90ff4341ad2a0fa2cde5"
+        "app/components/ui/Select.pzl": "sha256:6199f609d199b563db44d322397f70840a19a29028a6b96638cd508c260d0c7d"
       }
     },
     "separator": {
       "files": {
-        "app/components/ui/Separator.pzl": "sha256:ecf4bf4cfb0bc12df35537311b3e55e59530e2195b0906f803120abd0152a5e8"
+        "app/components/ui/Separator.pzl": "sha256:06103e708047d19e1f0ff309ab0bd7a5fa2043549549f8aa36158e185b880b85"
       }
     },
     "sidebar": {
       "files": {
-        "app/components/ui/Sidebar.pzl": "sha256:d0214dfe060f42b6e94dfc92555ef50a309e0e3cf9f0f4fd5a7fa9c137dd98b9"
+        "app/components/ui/Sidebar.pzl": "sha256:3bcbe634b91dad671a847bc954f4d07aaa266fa7134b677fc228575a97a4de5d"
       }
     },
     "skeleton": {
       "files": {
-        "app/components/ui/Skeleton.pzl": "sha256:d5a542438998b2f13a5ecadc6f2d7d44affd1df4f76106591c0f6eb93c67bae6"
+        "app/components/ui/Skeleton.pzl": "sha256:b540641b1bdf3979cab39fe9ccd07c371d3d866205c0bdc0d1dc64ebd289e162"
       }
     },
     "split-panel": {
       "files": {
-        "app/components/ui/SplitPanel.pzl": "sha256:52ac5d52b7f681c104454263884b10cfdb210f5df6eda224c8bdb7927a092539"
+        "app/components/ui/SplitPanel.pzl": "sha256:447fb36fe79feadb56cb1613cd56873e3508a9ac81f294779bce61a6d595b4fd"
       }
     },
     "tabs": {
       "files": {
-        "app/components/ui/Tabs.pzl": "sha256:ee91031675aef566772bb04880e6f778b37f5dc3b06eee0be918af0d1fd0d9bf"
+        "app/components/ui/Tabs.pzl": "sha256:458f7d9de73451359ee9284098104b2d411a02a137481f433fe40ddaf21210ee"
       }
     },
-    "theme/dim.css": {
+    "theme/cool.css": {
       "files": {
-        "app/styles/themes/dim.css": "sha256:11890f460c9633fa10634b2b35bf7e125fca42c65239c17787a7a5f83df66ccb"
+        "app/styles/themes/cool.css": "sha256:1ab6149c8a0b6a6cfa0fabc775d891ecb0163084876bbd40b8d3de62a7465a38"
       }
     },
     "theme/pieces.css": {
       "files": {
-        "app/styles/pieces.css": "sha256:c2272d59e81617229df272fd4eee5bb19f8a7e488f4d09691aefd714397d3da2"
+        "app/styles/pieces.css": "sha256:8514fa4610788cc2ba0ef989f13f6f053236c1414b0b3d661ff1d22505533856"
       }
     },
     "theme/void.css": {
       "files": {
-        "app/styles/themes/void.css": "sha256:264cd7c861a19f3ccc914ccff7673f6641c9381499c91582c9efe7cc993816a3"
+        "app/styles/themes/void.css": "sha256:cfe382273052abdce08c3ba1433fc1c66da6e2bc5567df028e1b10d4027cb4d3"
       }
     },
     "theme/warm.css": {
       "files": {
-        "app/styles/themes/warm.css": "sha256:6a56da15c8e3598a00d92d49f47e46965531dda67ec2e31bbae056a2b48e81b9"
+        "app/styles/themes/warm.css": "sha256:ae9e66a1e5e72432ba0d36dbc495f9780f7e950d93a41e680bc5ff760ed7fd52"
       }
     },
     "toast": {
       "files": {
-        "app/components/ui/Toaster.pzl": "sha256:56f218d50f19b1308e9f9ac012dbee7970013ea0e5714dae7714066502cd9db9",
-        "app/components/ui/toast.js": "sha256:5f643acbeffc74d58e2cb20cb4fbd97f7b312e6f5d292f282601bab9f9b47a16"
+        "app/components/ui/Toaster.pzl": "sha256:175353da1a7684e16273aa6a65f1fd8992864c3befafeb237b1a31ef8799a085",
+        "app/components/ui/toast.js": "sha256:d7b78b353b3ff93327f436fc0988036231afb161348f507d2c53a007cea576e4"
       }
     },
     "tooltip": {
       "files": {
-        "app/components/ui/Tooltip.pzl": "sha256:3b305b38f37d72a9ff1684b6c61b31f64242d11b5e673fd926c5d2aac74f6999"
+        "app/components/ui/Tooltip.pzl": "sha256:591c4f67a7e6db77320e5f89bbed3770a0bc44826641b0293738bcf7f2031413"
       }
     }
   }

@@ -125,7 +125,7 @@ describe('CommandPalette', () => {
 			'Tickets table DB-TICKETS',
 			'Observatory Active',
 			'Default',
-			'Dim',
+			'Cool',
 			'Warm',
 			'Void',
 		]);

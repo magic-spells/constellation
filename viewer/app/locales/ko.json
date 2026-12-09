@@ -25,38 +25,37 @@
 		"modeLegend": "모드",
 		"scheme": {
 			"observatory": {
-				"label": "천문대",
-				"description": "Constellation 고유의 색 구성이에요. 다크에서는 짙은 남색 밤하늘, 라이트에서는 서늘한 새벽이에요."
+				"label": "천문대"
 			},
 			"default": {
-				"label": "기본",
-				"description": "남색 기운이 도는 차가운 블랙에 인디고 강조색 — 균형 잡히고 세련된 고급스러운 느낌이에요."
+				"label": "기본"
 			},
-			"dim": {
-				"label": "은은함",
-				"description": "채도를 절반으로 낮춘 블루 그레이와 부드러운 글자색 — 대비가 낮은 색 구성이에요."
+			"cool": {
+				"label": "Cool"
 			},
 			"warm": {
-				"label": "따뜻함",
-				"description": "아이보리, 탠, 브라운에 클레이 오렌지 강조색 — Claude의 색 구성이에요."
+				"label": "따뜻함"
 			},
 			"void": {
-				"label": "보이드",
-				"description": "화이트부터 완전한 블랙까지 흑백 — 테두리 없이 대비가 높은 Vercel 스타일이에요."
+				"label": "보이드"
 			}
 		},
 		"mode": {
-			"light": {
-				"label": "라이트",
-				"description": "모두 밝게 — 밝은 회색 프레임 위에 흰색 패널이 올라가요."
-			},
-			"medium": {
-				"label": "미디엄",
-				"description": "부드러운 다크 — 구조는 어둡게 두고 바탕은 중간 회색으로 밝히며 글자는 한 단계 어둡게 해요."
-			},
 			"dark": {
 				"label": "다크",
 				"description": "모두 어둡게, 프레임은 패널보다 한 단계 더 어두워요."
+			},
+			"dim": {
+				"label": "은은함",
+				"description": "라이트와 다크의 중간이에요. 대비가 낮고 더 은은해요."
+			},
+			"mixed": {
+				"label": "혼합",
+				"description": "어두운 사이드바와 흰색 메인 패널이에요."
+			},
+			"light": {
+				"label": "라이트",
+				"description": "모두 밝게 — 밝은 회색 프레임 위에 흰색 패널이 올라가요."
 			},
 			"system": {
 				"label": "시스템",

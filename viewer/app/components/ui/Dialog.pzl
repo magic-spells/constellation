@@ -78,7 +78,7 @@ let uid = 0;
 const PANEL_BASE =
   'm-auto w-[calc(100%-2rem)] rounded-xl border border-border bg-surface p-6 ' +
   'shadow-xl text-body overscroll-contain ' +
-  '[&::backdrop]:bg-black/50 [&::backdrop]:backdrop-blur-sm ' +
+  '[&::backdrop]:bg-scrim [&::backdrop]:backdrop-blur-sm ' +
   '[&::backdrop]:transition-opacity [&::backdrop]:duration-150 ' +
   '[&[data-closing]::backdrop]:opacity-0';
 
@@ -99,7 +99,7 @@ export default class Dialog extends PuzzleView {
   #expectedCloses = 0;
   #nativeClosed = false;
 
-  data({ params, props }) {
+  data({ props }) {
     // Stable id generated once per instance so label/description wiring
     // survives re-renders.
     const id = this._id ??= `pp-dialog-${++uid}`;

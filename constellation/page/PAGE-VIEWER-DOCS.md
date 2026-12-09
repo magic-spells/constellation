@@ -93,10 +93,10 @@ name, package version, date). It applies on **every** route, not just here: a
 chrome-free print of a card page beats a cropped screenshot.
 
 Print redeclares the colour tokens rather than trusting `color-scheme: light`:
-no scheme's light half is paper white, medium blocks set literal values, and
+no scheme's light half is paper white, dim and mixed blocks set literal values, and
 `appearance.js` writes `color-scheme` inline on `<html>`. So `@media print` and
 the print window's `data-paper` both force `color-scheme: light !important` and
-reset every token a medium block sets — two blocks in `styles.css`, kept in step.
+reset every token a dim or mixed block sets — two blocks in `styles.css`, kept in step.
 
 Diagrams follow those resets: since 1.2.0 their colours are live `--pele-*` and
 `--t-*` variables on the drawn SVG ([[DECISION-PELE-RENDERER]]), so a diagram
